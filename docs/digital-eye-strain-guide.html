@@ -3,34 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Digital Eye Strain Guide: Symptoms & Relief | EyeGuard</title>
-    <meta name="description" content="Practical tips to prevent computer vision syndrome, dry eyes, and screen headaches using breaks, lighting, and posture." />
+    <title>Digital Eye Strain Guide: Symptoms, Causes & Relief | EyeGuard</title>
+    <meta name="description" content="Complete guide to computer vision syndrome and digital eye strain: common symptoms, why screens cause dry eyes and headaches, and 7 daily habits that actually work." />
     <link rel="canonical" href="https://akshay-tare.github.io/EyeGuard/digital-eye-strain-guide.html" />
     <style>
-      body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #f1f5f9; background: #080d13; line-height: 1.7; }
-      .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
-      a { color: #38bdf8; text-decoration: none; }
-      .card { padding: 26px; border-radius: 18px; background: rgba(19,28,39,.75); border: 1px solid rgba(148,163,184,.14); margin: 20px 0; }
-      p, li { color: #94a3b8; }
-      .btn { display: inline-flex; padding: 12px 20px; border-radius: 12px; background: linear-gradient(135deg,#0284c7,#059669); color: #fff; font-weight: 600; }
+      :root { --bg: #080d13; --card: rgba(19,28,39,.78); --border: rgba(148,163,184,.14); --text: #f1f5f9; --muted: #9aa9bd; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; color: var(--text); background: radial-gradient(circle at 15% 0%, rgba(16,185,129,.14), transparent 38%), radial-gradient(circle at 85% 15%, rgba(14,165,233,.14), transparent 42%), var(--bg); line-height: 1.75; }
+      .container { max-width: 840px; margin: 0 auto; padding: 36px 24px 80px; }
+      nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+      a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+      h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 16px; }
+      h2 { font-size: 24px; margin: 38px 0 12px; } p, li { color: var(--muted); font-size: 16px; }
+      .lead { font-size: 18.5px; color: #cbd5e1; margin-bottom: 28px; }
+      .card { padding: 26px 28px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); margin: 22px 0; }
+      .btn { display: inline-flex; padding: 13px 22px; border-radius: 12px; background: linear-gradient(135deg,#0284c7,#059669); color: #fff; font-weight: 600; text-decoration: none; }
+      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
     </style>
   </head>
   <body>
     <div class="container">
-      <p><a href="./">← Back to EyeGuard</a></p>
-      <h1>Digital Eye Strain: Symptoms & Relief</h1>
-      <p>Hours of uninterrupted screen focus reduce your blink rate and fatigue eye muscles, leading to dryness, headaches, and blurred focus.</p>
+      <nav><a href="./">← Back to EyeGuard</a><a href="https://github.com/akshay-tare/EyeGuard/releases">Download Free</a></nav>
+      <h1>Digital Eye Strain: Symptoms, Causes & Proven Relief</h1>
+      <p class="lead">Digital eye strain (also called Computer Vision Syndrome) affects most people who spend more than two consecutive hours on a screen. The good news: a few small environmental and habit changes bring relief within days.</p>
+
+      <h2>Common Symptoms to Watch For</h2>
       <div class="card">
-        <h2>5 Quick Daily Habits</h2>
         <ul>
-          <li>Follow the <a href="20-20-20-rule.html">20-20-20 rule</a> consistently</li>
-          <li>Blink slowly and deliberately to refresh your tear film</li>
-          <li>Keep your monitor an arm's length away with the top edge near eye level</li>
-          <li>Match screen brightness to your room lighting</li>
-          <li>Drink water regularly throughout your workday</li>
+          <li>Dry, burning, itchy, or gritty eyes by late afternoon</li>
+          <li>Tension headaches around the forehead or behind the eyes</li>
+          <li>Temporary blurred or double vision when looking across the room</li>
+          <li>Neck, shoulder, and upper-back stiffness from leaning toward the screen</li>
+          <li>Increased sensitivity to glare and bright white backgrounds</li>
         </ul>
       </div>
-      <p><a class="btn" href="https://github.com/akshay-tare/EyeGuard/releases">⬇ Download EyeGuard Free</a></p>
+
+      <h2>7 Daily Habits That Actually Help</h2>
+      <ol>
+        <li><strong>Automate the <a href="20-20-20-rule.html">20-20-20 rule</a></strong> so you look into the distance every 20 minutes.</li>
+        <li><strong>Blink slowly and deliberately</strong> during breaks to restore your natural tear film.</li>
+        <li><strong>Warm your screen at night</strong> using a <a href="blue-light-filter-windows.html">blue light filter</a> (`3200K–4200K`).</li>
+        <li><strong>Match brightness to your room</strong> — your monitor shouldn't glow like a lamp in a dark room.</li>
+        <li><strong>Fix your <a href="desk-ergonomics.html">monitor distance and height</a></strong> (20–28 in away, top edge near eye level).</li>
+        <li><strong>Eliminate glare</strong> by angling displays away from windows and overhead lights.</li>
+        <li><strong>Stay hydrated</strong> — drinking water supports healthy tear production all day.</li>
+      </ol>
+
+      <div class="card">
+        <h2>Build the Habit Effortlessly with EyeGuard</h2>
+        <p>EyeGuard pairs automatic break reminders with a <strong>16-tip wellness library</strong> covering Eye Care, Posture, Hydration, Breathing, and Micro-Stretches — free, open source, and 100% local.</p>
+        <p style="margin-top: 18px;"><a class="btn" href="https://github.com/akshay-tare/EyeGuard/releases">⬇ Download EyeGuard Free</a></p>
+      </div>
+
+      <h2>Related Guides</h2>
+      <div class="links">
+        <a href="20-20-20-rule.html">20-20-20 Rule Guide →</a>
+        <a href="blue-light-filter-windows.html">Blue Light Filter for Windows →</a>
+        <a href="pomodoro-eye-breaks.html">Pomodoro with Eye Breaks →</a>
+        <a href="desk-ergonomics.html">Desk Ergonomics Checklist →</a>
+        <a href="eyeguard-vs-stretchly.html">EyeGuard vs Stretchly →</a>
+      </div>
     </div>
   </body>
 </html>

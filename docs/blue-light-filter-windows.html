@@ -4,31 +4,67 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Best Free Blue Light Filter for Windows (Night Shift) | EyeGuard</title>
-    <meta name="description" content="Warm your Windows 10/11 screen at night with EyeGuard — a free, open-source blue light filter with RGB, gamma, and brightness controls." />
+    <meta name="description" content="Complete guide to blue light filtering on Windows 10/11: color temperature (2700K–6500K), Night Shift scheduling, RGB/gamma calibration, and how EyeGuard protects your sleep for free." />
     <link rel="canonical" href="https://akshay-tare.github.io/EyeGuard/blue-light-filter-windows.html" />
     <style>
-      body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #f1f5f9; background: #080d13; line-height: 1.7; }
-      .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
-      a { color: #38bdf8; text-decoration: none; }
-      .card { padding: 26px; border-radius: 18px; background: rgba(19,28,39,.75); border: 1px solid rgba(148,163,184,.14); margin: 20px 0; }
-      p, li { color: #94a3b8; }
-      .btn { display: inline-flex; padding: 12px 20px; border-radius: 12px; background: linear-gradient(135deg,#0284c7,#059669); color: #fff; font-weight: 600; }
+      :root { --bg: #080d13; --card: rgba(19,28,39,.78); --border: rgba(148,163,184,.14); --text: #f1f5f9; --muted: #9aa9bd; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; color: var(--text); background: radial-gradient(circle at 15% 0%, rgba(251,191,36,.12), transparent 38%), radial-gradient(circle at 85% 15%, rgba(14,165,233,.14), transparent 42%), var(--bg); line-height: 1.75; }
+      .container { max-width: 840px; margin: 0 auto; padding: 36px 24px 80px; }
+      nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+      a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+      h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 16px; }
+      h2 { font-size: 24px; margin: 38px 0 12px; } p, li { color: var(--muted); font-size: 16px; }
+      .lead { font-size: 18.5px; color: #cbd5e1; margin-bottom: 28px; }
+      .card { padding: 26px 28px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); margin: 22px 0; }
+      table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+      th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 15px; }
+      th { color: var(--text); }
+      .btn { display: inline-flex; padding: 13px 22px; border-radius: 12px; background: linear-gradient(135deg,#0284c7,#059669); color: #fff; font-weight: 600; text-decoration: none; }
+      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
     </style>
   </head>
   <body>
     <div class="container">
-      <p><a href="./">← Back to EyeGuard</a></p>
-      <h1>Best Free Blue Light Filter for Windows</h1>
-      <p>Late-night blue light disrupts melatonin and makes it harder to fall asleep. EyeGuard gives you instant, zero-lag GPU gamma warmth controls (`2700K–6500K`) with automatic local-time scheduling.</p>
+      <nav><a href="./">← Back to EyeGuard</a><a href="https://github.com/akshay-tare/EyeGuard/releases">Download Free</a></nav>
+      <h1>Best Free Blue Light Filter for Windows 10 & 11</h1>
+      <p class="lead">Staring at a bright, cool 6500K monitor late at night tricks your brain into thinking it's still midday — delaying melatonin, straining your eyes, and hurting sleep quality. A good blue light filter shifts your screen toward warm amber tones automatically.</p>
+
+      <h2>Recommended Color Temperatures by Time of Day</h2>
       <div class="card">
-        <h2>Why EyeGuard Stands Out</h2>
-        <ul>
-          <li>One-click profiles: <strong>Work</strong>, <strong>Browsing</strong>, <strong>Reading</strong>, <strong>Movie</strong>, <strong>Gaming</strong>, and saved <strong>Custom</strong></li>
-          <li>Full <strong>RGB balance</strong>, <strong>gamma curve</strong>, and brightness dimming controls</li>
-          <li>Automatically restores your calibration after monitor wake or Quit</li>
-        </ul>
+        <table>
+          <thead><tr><th>Activity / Time</th><th>Kelvin</th><th>EyeGuard Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Daytime coding & design</td><td>6500K – 5200K</td><td><strong>Gaming</strong> / <strong>Work</strong></td></tr>
+            <tr><td>Late afternoon browsing</td><td>4600K</td><td><strong>Browsing</strong></td></tr>
+            <tr><td>Evening movies</td><td>5800K</td><td><strong>Movie</strong></td></tr>
+            <tr><td>Night reading & writing</td><td>3400K – 2700K</td><td><strong>Reading</strong></td></tr>
+          </tbody>
+        </table>
       </div>
-      <p><a class="btn" href="https://github.com/akshay-tare/EyeGuard/releases">⬇ Download EyeGuard Free</a></p>
+
+      <h2>Why EyeGuard Goes Beyond Built-In Windows Night Light</h2>
+      <ul>
+        <li><strong>Instant RGB & Gamma Calibration</strong> — Adjust Red, Green, and Blue channels (`50%–100%`) plus the gamma curve (`0.80–1.40`) with zero lag.</li>
+        <li><strong>Persistent Custom Profile</strong> — Tweak any slider and your exact setup is saved automatically under <strong>Custom</strong>.</li>
+        <li><strong>Auto-Reapply After Wake</strong> — Windows resets GPU gamma ramps when monitors wake from sleep; EyeGuard automatically re-applies your calibration every 5 seconds.</li>
+        <li><strong>One-Click Tray Toggle</strong> — Flip Night Shift on or off straight from the system tray menu.</li>
+      </ul>
+
+      <div class="card">
+        <h2>Important Tip for Windows Users</h2>
+        <p>If you use EyeGuard's Night Shift and RGB/Gamma calibration, turn off <strong>Windows Night light</strong> and <strong>HDR</strong> in Display Settings so Windows doesn't override the GPU gamma ramp.</p>
+        <p style="margin-top: 18px;"><a class="btn" href="https://github.com/akshay-tare/EyeGuard/releases">⬇ Download EyeGuard Free</a></p>
+      </div>
+
+      <h2>Related Guides</h2>
+      <div class="links">
+        <a href="20-20-20-rule.html">20-20-20 Rule Guide →</a>
+        <a href="digital-eye-strain-guide.html">Digital Eye Strain Guide →</a>
+        <a href="pomodoro-eye-breaks.html">Pomodoro with Eye Breaks →</a>
+        <a href="desk-ergonomics.html">Desk Ergonomics Checklist →</a>
+        <a href="eyeguard-vs-stretchly.html">EyeGuard vs Stretchly →</a>
+      </div>
     </div>
   </body>
 </html>

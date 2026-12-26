@@ -3,32 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Desk Ergonomics Checklist for Developers | EyeGuard</title>
-    <meta name="description" content="A simple desk ergonomics checklist covering monitor height, viewing distance, posture, lighting, and micro-stretches." />
+    <title>Desk Ergonomics Checklist for Developers & Remote Workers | EyeGuard</title>
+    <meta name="description" content="Complete desk ergonomics checklist: monitor height, viewing distance, lighting, chair posture, keyboard placement, and micro-stretches for healthier workdays." />
     <link rel="canonical" href="https://akshay-tare.github.io/EyeGuard/desk-ergonomics.html" />
     <style>
-      body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #f1f5f9; background: #080d13; line-height: 1.7; }
-      .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
-      a { color: #38bdf8; text-decoration: none; }
-      .card { padding: 26px; border-radius: 18px; background: rgba(19,28,39,.75); border: 1px solid rgba(148,163,184,.14); margin: 20px 0; }
-      p, li { color: #94a3b8; }
-      .btn { display: inline-flex; padding: 12px 20px; border-radius: 12px; background: linear-gradient(135deg,#0284c7,#059669); color: #fff; font-weight: 600; }
+      :root { --bg: #080d13; --card: rgba(19,28,39,.78); --border: rgba(148,163,184,.14); --text: #f1f5f9; --muted: #9aa9bd; --accent: #38bdf8; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; color: var(--text); background: radial-gradient(circle at 15% 0%, rgba(14,165,233,.14), transparent 38%), radial-gradient(circle at 85% 15%, rgba(16,185,129,.14), transparent 42%), var(--bg); line-height: 1.75; }
+      .container { max-width: 840px; margin: 0 auto; padding: 36px 24px 80px; }
+      nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+      a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+      h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 16px; }
+      h2 { font-size: 24px; margin: 38px 0 12px; } p, li { color: var(--muted); font-size: 16px; }
+      .lead { font-size: 18.5px; color: #cbd5e1; margin-bottom: 28px; }
+      .card { padding: 26px 28px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); margin: 22px 0; }
+      .btn { display: inline-flex; padding: 13px 22px; border-radius: 12px; background: linear-gradient(135deg,#0284c7,#059669); color: #fff; font-weight: 600; text-decoration: none; }
+      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
     </style>
   </head>
   <body>
     <div class="container">
-      <p><a href="./">← Back to EyeGuard</a></p>
-      <h1>Desk Ergonomics Checklist for Developers</h1>
-      <p>Great screen comfort combines software breaks with healthy physical setup. Check these four fundamentals:</p>
+      <nav><a href="./">← Back to EyeGuard</a><a href="https://github.com/akshay-tare/EyeGuard/releases">Download Free</a></nav>
+      <h1>The Complete Desk Ergonomics Checklist for Developers</h1>
+      <p class="lead">Software breaks work best when your physical workspace supports your body. Use this quick 5-minute checklist to eliminate avoidable eye strain, neck pain, and wrist fatigue.</p>
+
+      <h2>1. Monitor Placement</h2>
       <div class="card">
         <ul>
-          <li><strong>Monitor distance:</strong> 20–28 inches (about an arm's length) from your eyes</li>
-          <li><strong>Monitor height:</strong> Top edge aligned at or slightly below eye level</li>
-          <li><strong>Posture:</strong> Shoulders relaxed, jaw unclenched, feet flat on the floor</li>
-          <li><strong>Lighting:</strong> Avoid bright lamps or windows reflecting directly off your screen</li>
+          <li><strong>Distance:</strong> Keep your screen <strong>20–28 inches</strong> away (about an arm's length).</li>
+          <li><strong>Height:</strong> The top edge of your display should sit at or slightly below eye level so your gaze angles gently downward.</li>
+          <li><strong>Tilt:</strong> Tilt the monitor back 10–15° to reduce glare from overhead lights.</li>
         </ul>
       </div>
-      <p><a class="btn" href="https://github.com/akshay-tare/EyeGuard/releases">⬇ Download EyeGuard Free</a></p>
+
+      <h2>2. Posture & Seating</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Shoulders:</strong> Relaxed and dropped — avoid shrugging toward your ears.</li>
+          <li><strong>Elbows:</strong> Bent around 90° and supported gently by your armrests or desk.</li>
+          <li><strong>Feet:</strong> Flat on the floor (or a footrest), knees level with or slightly below hips.</li>
+        </ul>
+      </div>
+
+      <h2>3. Lighting & Display Comfort</h2>
+      <div class="card">
+        <ul>
+          <li>Place your desk <strong>perpendicular to windows</strong> whenever possible to minimize direct glare and reflections.</li>
+          <li>Pair warm evening lighting with EyeGuard's <a href="blue-light-filter-windows.html">Night Shift profiles</a>.</li>
+          <li>Take regular micro-stretches using the <a href="20-20-20-rule.html">20-20-20 rule</a>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Pair Ergonomics with EyeGuard</h2>
+        <p>EyeGuard's break overlay rotates through posture checks, gentle neck/wrist stretches, hydration reminders, and breathing exercises automatically.</p>
+        <p style="margin-top: 18px;"><a class="btn" href="https://github.com/akshay-tare/EyeGuard/releases">⬇ Download EyeGuard Free</a></p>
+      </div>
+
+      <h2>Related Guides</h2>
+      <div class="links">
+        <a href="20-20-20-rule.html">20-20-20 Rule Guide →</a>
+        <a href="blue-light-filter-windows.html">Blue Light Filter for Windows →</a>
+        <a href="digital-eye-strain-guide.html">Digital Eye Strain Guide →</a>
+        <a href="pomodoro-eye-breaks.html">Pomodoro with Eye Breaks →</a>
+        <a href="eyeguard-vs-stretchly.html">EyeGuard vs Stretchly →</a>
+      </div>
     </div>
   </body>
 </html>
