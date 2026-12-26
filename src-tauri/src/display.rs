@@ -139,48 +139,6 @@ fn backup_gamma_ramp() -> Option<[[u16; 256]; 3]> {
 }
 
 #[cfg(target_os = "windows")]
-fn get_wmi_brightness() -> Option<u32> {
-    use std::process::Command;
-    let output = Command::new("powershell")
-        .args([
-            "-NoProfile",
-            "-WindowStyle",
-            "Hidden",
-            "-Command",
-            "(Get-CimInstance -Namespace root/WMI -ClassName WmiMonitorBrightness -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty CurrentBrightness)",
-        ])
-        .output()
-        .ok()?;
-    let text = String::from_utf8_lossy(&output.stdout).trim().to_string();
-    text.parse::<u32>().ok().map(|v| v.clamp(0, 100))
-}
-
-#[cfg(not(target_os = "windows"))]
-fn get_wmi_brightness() -> Option<u32> {
-    None
-}
-
-#[cfg(target_os = "windows")]
-fn set_wmi_brightness(percent: u32) -> bool {
-    use std::process::Command;
-    let val = percent.clamp(0, 100);
-    let cmd = format!(
-        "$m = Get-CimInstance -Namespace root/WMI -ClassName WmiMonitorBrightnessMethods -ErrorAction SilentlyContinue | Select-Object -First 1; if ($m) {{ Invoke-CimMethod -InputObject $m -MethodName WmiSetBrightness -Arguments @{{ Timeout = 1; Brightness = {} }} | Out-Null; 'OK' }}",
-        val
-    );
-    Command::new("powershell")
-        .args(["-NoProfile", "-WindowStyle", "Hidden", "-Command", &cmd])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).contains("OK"))
-        .unwrap_or(false)
-}
-
-#[cfg(not(target_os = "windows"))]
-fn set_wmi_brightness(_percent: u32) -> bool {
-    false
-}
-
-#[cfg(target_os = "windows")]
 fn set_gamma_ramp(
     kelvin: u32,
     brightness_percent: u32,
@@ -261,10 +219,6 @@ impl DisplayState {
                     inner.settings = saved;
                 }
             }
-            // Sync with real Windows hardware backlight if available.
-            if let Some(hw) = get_wmi_brightness() {
-                inner.settings.brightness_percent = hw.max(10);
-            }
             DisplayState::apply_current(&mut inner);
             inner.config_path = Some(path);
         }
@@ -291,11 +245,7 @@ impl DisplayState {
             settings: inner.settings.clone(),
             active_kelvin,
             gamma_supported: cfg!(target_os = "windows"),
-            brightness_mode: if get_wmi_brightness().is_some() {
-                "Hardware Backlight (WMI)".to_string()
-            } else {
-                "Software Dimming (Gamma)".to_string()
-            },
+            brightness_mode: "Software Dimming (Gamma)".to_string(),
         }
     }
 
@@ -381,25 +331,7 @@ pub fn update_display_settings(
         blue_balance: settings.blue_balance.clamp(50, 100),
         gamma_curve: settings.gamma_curve.clamp(0.8, 1.4),
     };
-    let use_wmi = set_wmi_brightness(inner.settings.brightness_percent);
-    if !use_wmi {
-        DisplayState::apply_current(&mut inner);
-    } else {
-        // Keep gamma ramp strictly for Night Shift / RGB / Gamma curve when WMI controls brightness.
-        let active_kelvin = if inner.settings.night_shift_enabled {
-            inner.settings.color_temp_kelvin
-        } else {
-            6500
-        };
-        let _ = set_gamma_ramp(
-            active_kelvin,
-            100,
-            inner.settings.red_balance,
-            inner.settings.green_balance,
-            inner.settings.blue_balance,
-            inner.settings.gamma_curve,
-        );
-    }
+    DisplayState::apply_current(&mut inner);
     DisplayState::save_config(&inner);
     Ok(DisplayState::snapshot_from(&inner))
 }
