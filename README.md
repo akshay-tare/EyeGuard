@@ -4,6 +4,7 @@ A lightweight, privacy-first **Windows Screen Eye Health** desktop app built wit
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support%20EyeGuard-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/akshaytare)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](LICENSE)
+[![User Guide](https://img.shields.io/badge/Docs-User%20Guide-10b981?style=for-the-badge)](docs/USER_GUIDE.md)
 
 ## Features
 
