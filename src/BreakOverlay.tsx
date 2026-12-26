@@ -12,6 +12,7 @@ import {
   Wind,
 } from "lucide-react";
 import { HEALTH_TIPS, type HealthTip, type TipCategory } from "./data/healthTips";
+import { formatMMSS } from "./utils/format";
 
 interface TimerSnapshot {
   phase: string;
@@ -148,7 +149,7 @@ export function BreakOverlay() {
         >
           <div className="overlay-ring-inner">
             <Icon size={28} color={currentTip.accent} />
-            <span>{remaining}s</span>
+            <span>{remaining >= 60 ? formatMMSS(remaining) : `${remaining}s`}</span>
           </div>
         </div>
         <h1>{currentTip.title}</h1>
