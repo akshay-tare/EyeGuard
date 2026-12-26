@@ -1,53 +1,126 @@
+<div align="center">
+
+<img src="src-tauri/icons/128x128.png" alt="EyeGuard Logo" width="96" height="96" />
+
 # EyeGuard
 
-A lightweight, privacy-first **Windows Screen Eye Health** desktop app built with **Tauri v2**, **React**, **TypeScript**, and **Rust**.
+**A lightweight, privacy-first Screen Eye Health desktop app built with Tauri v2, React, TypeScript & Rust.**
+
+*Protect your eyes. Build calmer screen habits. Keep 100% of your data on your device.*
+
+<br />
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support%20EyeGuard-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/akshaytare)
-[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](LICENSE)
 [![User Guide](https://img.shields.io/badge/Docs-User%20Guide-10b981?style=for-the-badge)](docs/USER_GUIDE.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](LICENSE)
 
-## Features
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](#download--install)
+[![Tauri v2](https://img.shields.io/badge/Built%20with-Tauri%20v2-24C8D8?style=flat-square&logo=tauri&logoColor=white)](https://tauri.app/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Rust](https://img.shields.io/badge/Rust-Native%20Backend-orange?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 
-- **20-20-20 Break Timer**: Customizable work/break cadence with **20-20-20**, **Pomodoro 25/5**, and **Deep Work 50/10** presets.
-- **Multi-Monitor Break Overlay**: Always-on-top, glassmorphic overlay spawned across all connected displays with rotating guided eye exercises, **Strict Mode**, **Snooze (+2m)**, **Skip**, and a soft ambient chime.
-- **Smart Auto-Pause**: Automatically pauses during idle time (`GetLastInputInfo`) and fullscreen apps / presentations (`SHQueryUserNotificationState`).
-- **Night Shift & Dimming**: Windows `SetDeviceGammaRamp` color temperature (`2700K–6500K`) with local-time scheduling, warm-to-daylight slider, brightness dimming, and automatic backup & restore on exit.
-- **Global Hotkeys**: System-wide shortcuts — `Ctrl+Alt+B` (break now) and `Ctrl+Alt+P` (pause 1 hour).
-- **App Exclusions Picker**: Searchable picker with real Windows `.exe` icons (plus manual entry) to manage excluded apps.
-- **Local Stats & Streaks**: Tracks active screen time, daily goal adherence, streaks, 7-day chart, and one-click **CSV / JSON export**.
-- **Privacy-First Webcam Monitor**: Opt-in, 100% local camera preview with device selector and alert threshold settings. Zero frames leave your device.
-- **System Tray & Windows Startup**: Minimizes cleanly to the tray with quick actions and an optional **Launch on Windows startup** toggle.
-- **Light & Dark Themes**: Calm dark mode and crisp light mode persisted locally.
+</div>
 
-## Tech Stack
+---
 
-- **Desktop Shell**: [Tauri v2](https://tauri.app/) (Rust + Win32 APIs via `windows-sys`)
-- **Frontend**: React 19, TypeScript, Vite, `lucide-react`
-- **Packaging**: Windows NSIS (`.exe`) and WiX (`.msi`) installers
+## ✨ Features
 
-## Development
+| Feature | Description |
+| :--- | :--- |
+| **⏱ 20-20-20 Break Timer** | Customizable work/break cadence with **20-20-20**, **Pomodoro 25/5**, and **Deep Work 50/10** presets. |
+| **🧘 Multi-Monitor Break Overlay** | Calm glassmorphic overlay across all displays with a **16-tip wellness library**, **Screen Off**, **`-5m/-1m/+1m/+2m/+5m/+10m`** pills, **Strict Mode**, and a minimal two-note harmonic bell. |
+| **🌙 Night Shift & Display Profiles** | Instant one-click profiles (**Work**, **Browsing**, **Reading**, **Movie**, **Gaming**, **Custom**), warm-to-daylight Kelvin slider (`2700K–6500K`), and local-time scheduling. |
+| **🎛 RGB & Gamma Calibration** | Real-time Red/Green/Blue balance, gamma curve, brightness dimming, and **Reset All Display** (preserves brightness). |
+| **🤖 Smart Auto-Pause** | Automatically pauses during idle time and fullscreen apps, games, or presentations. |
+| **🧩 Searchable App Exclusions** | Pick running apps with **real Windows `.exe` icons** or type executable names manually. |
+| **📊 Stats, Streaks & Export** | Daily goal adherence bar, active screen time, streaks, 7-day chart, and one-click **CSV / JSON export**. |
+| **⌨ Global Hotkeys** | System-wide **`Ctrl+Alt+B`** (Break Now) and **`Ctrl+Alt+P`** (Pause 1 hour) from any app. |
+| **📷 Opt-In Webcam Monitor** | 100% local camera preview with device selector and configurable blink/distance/posture thresholds. |
+| **🎨 Modern Desktop Polish** | Calm **Dark** & crisp **Light** themes, smooth transitions, system tray quick controls, and Windows startup toggle. |
+
+---
+
+## 📥 Download & Install
+
+Grab the latest automated build from [**GitHub Releases**](https://github.com/akshay-tare/EyeGuard/releases):
+
+- **Windows** — `EyeGuard_x64-setup.exe` (NSIS) or `EyeGuard_x64_en-US.msi`
+- **macOS** — `.dmg`
+- **Linux** — `.AppImage` or `.deb`
+
+> 📖 Looking for detailed instructions? Check out the full [**User Guide →**](docs/USER_GUIDE.md)
+
+---
+
+## ⌨ Global Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Ctrl` + `Alt` + `B` | Trigger an eye break immediately |
+| `Ctrl` + `Alt` + `P` | Pause timer for 1 hour |
+
+---
+
+## 🛠 Development
 
 ```bash
-# Install dependencies
+# 1. Clone the repository
+git clone git@github.com:akshay-tare/EyeGuard.git
+cd EyeGuard
+
+# 2. Install frontend dependencies
 npm install
 
-# Run in development mode
+# 3. Run in development mode
 npm run tauri dev
 
-# Build Windows installers (.exe / .msi)
+# 4. Build production installers (.exe / .msi / .dmg / .AppImage)
 npm run tauri build
 ```
 
-## Privacy
+See [CONTRIBUTING.md](CONTRIBUTING.md) if you'd like to contribute!
 
-All settings, stats, and webcam previews stay strictly on your local machine inside your Windows app data directory (`eyeguard-stats.json`, `eyeguard-timer.json`, `eyeguard-display.json`). There is no telemetry, no cloud sync, and no external tracking.
+---
 
-## Support
+## 🗂 Project Structure
 
-If EyeGuard helps protect your eyes, consider supporting its development:
+```text
+├── docs/USER_GUIDE.md      # Comprehensive user documentation
+├── src/
+│   ├── components/         # Reusable UI components (Toggle)
+│   ├── data/               # 16-tip wellness library (healthTips.ts)
+│   ├── pages/              # Dashboard, Timer, Display, Stats, Settings, Guide
+│   ├── utils/              # Shared formatting helpers
+│   ├── BreakOverlay.tsx    # Multi-monitor break overlay
+│   └── VisionMonitor.tsx   # Opt-in local webcam monitor
+└── src-tauri/src/
+    ├── timer.rs            # 20-20-20 engine, idle/fullscreen checks, app icons
+    ├── display.rs          # Night Shift, RGB/Gamma calibration, Screen Off
+    ├── stats.rs            # Local JSON stats, streaks, CSV/JSON export
+    ├── autostart.rs        # Windows startup registry toggle
+    └── lib.rs              # Tauri bootstrap, tray menu, global hotkeys
+```
 
-https://buymeacoffee.com/akshaytare
+---
 
-## License
+## 🔒 Privacy First
 
-[MIT](LICENSE) © Akshay Tare
+**Zero telemetry. Zero cloud sync. Zero accounts.**
+
+All settings and stats stay strictly on your machine in `%LOCALAPPDATA%\com.eyeguard.desktop\` (`eyeguard-stats.json`, `eyeguard-timer.json`, `eyeguard-display.json`). The optional webcam monitor processes frames locally inside your device.
+
+---
+
+<div align="center">
+
+### Made with care for tired eyes
+
+If **EyeGuard** helps you feel better at your desk, consider supporting its development:
+
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-akshaytare-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/akshaytare)
+
+<br />
+
+[MIT License](LICENSE) © 2026 [Akshay Tare](https://github.com/akshay-tare)
+
+</div>
