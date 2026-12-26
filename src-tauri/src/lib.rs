@@ -183,6 +183,7 @@ pub fn run() {
             timer::pause_timer,
             timer::resume_timer,
             timer::snooze_break,
+            timer::extend_break,
             timer::skip_break,
             timer::trigger_break_now,
             timer::list_running_apps,

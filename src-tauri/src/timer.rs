@@ -529,6 +529,25 @@ pub async fn snooze_break(
 }
 
 #[tauri::command]
+pub async fn extend_break(
+    app: AppHandle,
+    state: tauri::State<'_, TimerState>,
+    seconds: u32,
+) -> Result<TimerSnapshot, String> {
+    let snapshot = {
+        let mut inner = state.inner.lock().await;
+        if inner.phase == TimerPhase::Break {
+            let add = seconds.clamp(10, 3600);
+            inner.remaining_seconds = inner.remaining_seconds.saturating_add(add);
+            inner.total_seconds = inner.total_seconds.saturating_add(add);
+        }
+        inner.snapshot()
+    };
+    let _ = app.emit("timer-tick", &snapshot);
+    Ok(snapshot)
+}
+
+#[tauri::command]
 pub async fn skip_break(
     app: AppHandle,
     state: tauri::State<'_, TimerState>,

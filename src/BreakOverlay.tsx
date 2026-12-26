@@ -158,12 +158,29 @@ export function BreakOverlay() {
         </div>
         <h1>{currentTip.title}</h1>
         <p style={{ marginBottom: 10 }}>{currentTip.tip}</p>
-        <p style={{ fontSize: 13, marginBottom: 26, opacity: 0.75 }}>
+        <p style={{ fontSize: 13, marginBottom: 18, opacity: 0.75 }}>
           Break ends in{" "}
           <strong>
             {remaining >= 60 ? formatMMSS(remaining) : `${remaining}s`}
           </strong>
         </p>
+        <div style={{ display: "flex", gap: 6, marginBottom: 20, flexWrap: "wrap", justifyContent: "center" }}>
+          {[
+            { label: "+1m", secs: 60 },
+            { label: "+2m", secs: 120 },
+            { label: "+5m", secs: 300 },
+            { label: "+10m", secs: 600 },
+          ].map((opt) => (
+            <button
+              key={opt.secs}
+              className="btn"
+              style={{ padding: "5px 10px", fontSize: 12 }}
+              onClick={() => invoke("extend_break", { seconds: opt.secs })}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
         <div className="overlay-actions">
           <button
             className="btn"
