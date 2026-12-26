@@ -1,7 +1,13 @@
+//! Manages launching EyeGuard automatically when the user signs in to Windows.
+//! Uses the standard per-user registry key `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
+//! so no administrator privileges are required.
+
 #[cfg(target_os = "windows")]
 use std::process::Command;
 
+/// Registry path for per-user startup programs on Windows.
 const RUN_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
+/// Name of the EyeGuard entry stored inside `RUN_KEY`.
 const VALUE_NAME: &str = "EyeGuard";
 
 #[cfg(target_os = "windows")]

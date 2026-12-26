@@ -1,3 +1,9 @@
+/**
+ * Shared TypeScript types and default state values for the EyeGuard frontend.
+ * These shapes mirror the Rust structs serialized by Tauri commands in `src-tauri/src/`.
+ */
+
+/** Sidebar page identifiers used for client-side navigation in `App.tsx`. */
 export type PageId =
   | "dashboard"
   | "timer"
