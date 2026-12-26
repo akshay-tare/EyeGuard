@@ -3,37 +3,147 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EyeGuard vs Stretchly — Open-Source Eye Care Comparison</title>
-    <meta name="description" content="Compare EyeGuard and Stretchly: bundle size, Night Shift gamma controls, RGB calibration, multi-monitor overlay, and local privacy." />
+    <title>EyeGuard vs Stretchly (2026): Full Open-Source Comparison</title>
+    <meta
+      name="description"
+      content="In-depth comparison of EyeGuard vs Stretchly: bundle size, performance, Night Shift color temperature, RGB/gamma calibration, multi-monitor break overlays, privacy, and which app is right for you."
+    />
     <link rel="canonical" href="https://akshay-tare.github.io/EyeGuard/eyeguard-vs-stretchly.html" />
     <style>
-      body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #f1f5f9; background: #080d13; line-height: 1.7; }
-      .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
-      a { color: #38bdf8; text-decoration: none; }
-      .card { padding: 26px; border-radius: 18px; background: rgba(19,28,39,.75); border: 1px solid rgba(148,163,184,.14); margin: 20px 0; }
+      :root {
+        --bg: #080d13;
+        --card: rgba(19, 28, 39, 0.78);
+        --border: rgba(148, 163, 184, 0.14);
+        --text: #f1f5f9;
+        --muted: #9aa9bd;
+        --accent: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 15% 0%, rgba(14, 165, 233, 0.16), transparent 38%),
+          radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.13), transparent 42%),
+          var(--bg);
+        line-height: 1.75;
+      }
+      .container { max-width: 840px; margin: 0 auto; padding: 36px 24px 80px; }
+      nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 16px; }
+      h2 { font-size: 24px; margin: 38px 0 12px; letter-spacing: -0.015em; }
+      h3 { font-size: 18px; margin: 20px 0 8px; }
+      p, li { color: var(--muted); font-size: 16px; }
+      .lead { font-size: 18.5px; color: #cbd5e1; margin-bottom: 28px; }
+      .card { padding: 26px 28px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); margin: 22px 0; }
       table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-      th, td { text-align: left; padding: 10px; border-bottom: 1px solid rgba(148,163,184,.14); color: #94a3b8; }
-      th { color: #f1f5f9; }
-      .btn { display: inline-flex; padding: 12px 20px; border-radius: 12px; background: linear-gradient(135deg,#0284c7,#059669); color: #fff; font-weight: 600; }
+      th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 15px; }
+      th { color: var(--text); font-weight: 600; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px;
+        background: linear-gradient(135deg, #0284c7, #059669); color: #fff; font-weight: 600; text-decoration: none;
+      }
+      .btn:hover { text-decoration: none; filter: brightness(1.08); }
+      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
+      @media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
     <div class="container">
-      <p><a href="./">← Back to EyeGuard</a></p>
-      <h1>EyeGuard vs Stretchly</h1>
-      <p>Both are great free, open-source break reminder apps. EyeGuard focuses on ultra-lightweight native performance (Tauri v2 + Rust) plus built-in display color calibration.</p>
+      <nav>
+        <a href="./">← Back to EyeGuard</a>
+        <a href="https://github.com/akshay-tare/EyeGuard/releases">Download Free</a>
+      </nav>
+
+      <h1>EyeGuard vs Stretchly: Which Open-Source Eye Care App Is Better?</h1>
+      <p class="lead">
+        Both <strong>EyeGuard</strong> and <strong>Stretchly</strong> are free, open-source break
+        reminder apps built to protect your eyes during long screen sessions. While Stretchly is a
+        mature Electron break timer, EyeGuard combines a lightweight <strong>Tauri v2 + Rust</strong>
+        architecture with built-in <strong>Night Shift</strong>, <strong>RGB/Gamma calibration</strong>,
+        and <strong>one-click Screen Off</strong> controls.
+      </p>
+
       <div class="card">
+        <h2>Side-by-Side Feature Comparison</h2>
         <table>
-          <tr><th>Feature</th><th>EyeGuard</th><th>Stretchly</th></tr>
-          <tr><td>Framework</td><td>Tauri v2 + Rust (~2 MB installer)</td><td>Electron</td></tr>
-          <tr><td>Night Shift & RGB/Gamma</td><td>Built-in</td><td>—</td></tr>
-          <tr><td>Display Profiles</td><td>Work, Browsing, Reading, Movie, Gaming, Custom</td><td>—</td></tr>
-          <tr><td>Screen Off Button</td><td>Built-in (wake-safe)</td><td>—</td></tr>
-          <tr><td>Global Hotkeys</td><td>Built-in (Ctrl+Alt+B / P)</td><td>Built-in</td></tr>
-          <tr><td>Open Source (MIT)</td><td>Yes</td><td>Yes</td></tr>
+          <thead>
+            <tr><th>Feature</th><th>EyeGuard</th><th>Stretchly</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Core Framework</strong></td><td>Tauri v2 + Rust (~2 MB installer)</td><td>Electron (larger bundle & RAM)</td></tr>
+            <tr><td><strong>20-20-20 Break Timer</strong></td><td>Built-in + Pomodoro & Deep Work</td><td>Built-in (mini & long breaks)</td></tr>
+            <tr><td><strong>Night Shift / Blue-Light Filter</strong></td><td>Built-in (`2700K–6500K` + schedule)</td><td>Not included</td></tr>
+            <tr><td><strong>RGB & Gamma Calibration</strong></td><td>Built-in (auto-reapplied on wake)</td><td>Not included</td></tr>
+            <tr><td><strong>Display Profiles</strong></td><td>Work, Browsing, Reading, Movie, Gaming, Custom</td><td>Not included</td></tr>
+            <tr><td><strong>Screen Off Button</strong></td><td>Built-in (wake-safe 800 ms delay)</td><td>Not included</td></tr>
+            <tr><td><strong>Global Hotkeys</strong></td><td>`Ctrl+Alt+B` / `Ctrl+Alt+P`</td><td>Built-in</td></tr>
+            <tr><td><strong>App Exclusions</strong></td><td>Searchable picker with real Windows icons</td><td>Manual/idle rules</td></tr>
+            <tr><td><strong>Stats & Export</strong></td><td>7-day chart, streaks, CSV/JSON export</td><td>Basic stats</td></tr>
+            <tr><td><strong>License & Privacy</strong></td><td>MIT · 100% local · Zero telemetry</td><td>BSD-2-Clause · Local</td></tr>
+          </tbody>
         </table>
       </div>
-      <p><a class="btn" href="https://github.com/akshay-tare/EyeGuard/releases">⬇ Download EyeGuard Free</a></p>
+
+      <h2>Performance & Footprint</h2>
+      <p>
+        An eye-health utility runs silently in the background all day, so low memory and CPU usage
+        matter. Because <strong>EyeGuard</strong> uses <strong>Tauri v2</strong> with Windows'
+        native WebView2 and a compiled <strong>Rust</strong> backend, its installer is around
+        <strong>1.5–2.2 MB</strong> with minimal idle RAM.
+      </p>
+      <p>
+        <strong>Stretchly</strong> is built on Electron, which bundles Chromium and Node.js inside
+        the app. It is rock-solid and widely used, though it uses noticeably more disk space and
+        memory than a native Tauri utility.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Choose EyeGuard if you want…</h3>
+          <ul>
+            <li>A tiny, fast Rust + Tauri v2 background app</li>
+            <li>Built-in <strong>Night Shift</strong>, <strong>RGB/Gamma</strong>, and brightness dimming</li>
+            <li>One-click <strong>Display Profiles</strong> & persistent <strong>Custom</strong> mode</li>
+            <li>A calm break overlay with <strong>Screen Off</strong> and live −5m/+10m controls</li>
+            <li>Real Windows <code>.exe</code> icons in your app-exclusion picker</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Choose Stretchly if you want…</h3>
+          <ul>
+            <li>A long-established project with years of community history</li>
+            <li>A pure break-reminder app without display color controls</li>
+            <li>Existing familiarity with Stretchly's microbreak/long-break flow</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Try EyeGuard for Free</h2>
+        <p>
+          EyeGuard is free, open source (MIT), and includes zero telemetry. Download the latest
+          Windows, macOS, or Linux installer and start protecting your eyes in under a minute.
+        </p>
+        <p style="margin-top: 18px;">
+          <a class="btn" href="https://github.com/akshay-tare/EyeGuard/releases">
+            ⬇ Download EyeGuard Free
+          </a>
+        </p>
+      </div>
+
+      <h2>Related Guides</h2>
+      <div class="links">
+        <a href="20-20-20-rule.html">Complete 20-20-20 Rule Guide →</a>
+        <a href="blue-light-filter-windows.html">Blue Light Filter for Windows →</a>
+        <a href="digital-eye-strain-guide.html">Digital Eye Strain Guide →</a>
+        <a href="pomodoro-eye-breaks.html">Pomodoro with Eye Breaks →</a>
+        <a href="desk-ergonomics.html">Desk Ergonomics Checklist →</a>
+      </div>
     </div>
   </body>
 </html>
