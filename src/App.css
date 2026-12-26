@@ -50,6 +50,7 @@
   font-weight: 500;
   margin-bottom: 18px;
   backdrop-filter: blur(8px);
+  animation: pageFadeIn 0.22s ease-out;
 }
 
 * {
@@ -597,6 +598,18 @@ input[type="range"] {
   border: 1px solid rgba(148, 163, 184, 0.14);
   backdrop-filter: blur(18px);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: overlayCardIn 0.24s ease-out;
+}
+
+@keyframes overlayCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .overlay-ring {
