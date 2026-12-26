@@ -4,6 +4,7 @@ import { listen } from "@tauri-apps/api/event";
 import {
   Activity,
   BarChart3,
+  BookOpen,
   Camera,
   Clock,
   Coffee,
@@ -21,6 +22,7 @@ import { TimerPage } from "./pages/TimerPage";
 import { DisplayPage } from "./pages/DisplayPage";
 import { StatsPage } from "./pages/StatsPage";
 import { SettingsPage } from "./pages/SettingsPage";
+import { GuidePage } from "./pages/GuidePage";
 import {
   DEFAULT_DISPLAY,
   DEFAULT_STATS,
@@ -43,6 +45,7 @@ const NAV_ITEMS: { id: PageId; label: string; icon: typeof LayoutDashboard }[] =
   { id: "display", label: "Display & Night Shift", icon: SunMedium },
   { id: "vision", label: "Eye & Posture", icon: Camera },
   { id: "settings", label: "Settings", icon: Settings },
+  { id: "guide", label: "User Guide", icon: BookOpen },
 ];
 
 const PAGE_META: Record<PageId, { title: string; subtitle: string }> = {
@@ -69,6 +72,10 @@ const PAGE_META: Record<PageId, { title: string; subtitle: string }> = {
   settings: {
     title: "Settings",
     subtitle: "Startup behavior, tray preferences, hotkeys, and appearance.",
+  },
+  guide: {
+    title: "User Guide",
+    subtitle: "Everything you need to get the most out of EyeGuard.",
   },
 };
 
@@ -219,7 +226,7 @@ function App() {
         <nav className="nav-list" aria-label="Main navigation">
           {renderNavSection("Overview", ["dashboard", "stats"])}
           {renderNavSection("Protection", ["timer", "display", "vision"])}
-          {renderNavSection("App", ["settings"])}
+          {renderNavSection("App", ["settings", "guide"])}
         </nav>
 
         <div className="sidebar-footer">
@@ -320,6 +327,8 @@ function App() {
             {activePage === "vision" && <VisionMonitor />}
 
             {activePage === "stats" && <StatsPage stats={stats} />}
+
+            {activePage === "guide" && <GuidePage />}
 
             {activePage === "settings" && (
               <SettingsPage

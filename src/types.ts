@@ -10,7 +10,8 @@ export type PageId =
   | "display"
   | "vision"
   | "stats"
-  | "settings";
+  | "settings"
+  | "guide";
 
 export type TimerPhase =
   | "working"
