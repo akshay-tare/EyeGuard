@@ -187,8 +187,10 @@ export function BreakOverlay() {
             <span>{remaining >= 60 ? formatMMSS(remaining) : `${remaining}s`}</span>
           </div>
         </div>
-        <h1>{currentTip.title}</h1>
-        <p style={{ marginBottom: 10 }}>{currentTip.tip}</p>
+        <div key={currentTip.title} className="tip-fade">
+          <h1>{currentTip.title}</h1>
+          <p style={{ marginBottom: 10 }}>{currentTip.tip}</p>
+        </div>
         <p style={{ fontSize: 13, marginBottom: 18, opacity: 0.75 }}>
           Break ends in{" "}
           <strong>
