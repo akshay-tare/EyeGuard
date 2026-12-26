@@ -132,7 +132,23 @@ export function BreakOverlay() {
   const progressDeg = Math.round(((total - remaining) / Math.max(1, total)) * 360);
 
   return (
-    <div className="overlay-root">
+    <div className="overlay-root" style={{ position: "relative" }}>
+      <button
+        className="btn"
+        style={{
+          position: "fixed",
+          top: 24,
+          right: 28,
+          background: "rgba(21, 30, 40, 0.7)",
+          backdropFilter: "blur(10px)",
+          zIndex: 10,
+        }}
+        onClick={() => invoke("turn_off_monitors").catch(() => {})}
+        title="Turn off monitors (move mouse or press any key to wake)"
+      >
+        <MonitorOff size={15} />
+        Screen Off
+      </button>
       <div className="overlay-card">
         <div
           className="badge"
@@ -190,14 +206,6 @@ export function BreakOverlay() {
           ))}
         </div>
         <div className="overlay-actions">
-          <button
-            className="btn"
-            onClick={() => invoke("turn_off_monitors").catch(() => {})}
-            title="Turn off monitors (move mouse or press any key to wake)"
-          >
-            <MonitorOff size={15} />
-            Screen Off
-          </button>
           <button
             className="btn"
             onClick={() => setTipOffset((n) => n + 1)}
