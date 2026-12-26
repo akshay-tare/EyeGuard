@@ -371,10 +371,13 @@ pub fn turn_off_monitors() -> Result<(), String> {
     use windows_sys::Win32::UI::WindowsAndMessaging::{
         SendMessageW, HWND_BROADCAST, SC_MONITORPOWER, WM_SYSCOMMAND,
     };
-    unsafe {
-        // 2 = power off monitor; moving the mouse or pressing any key wakes it.
-        SendMessageW(HWND_BROADCAST, WM_SYSCOMMAND, SC_MONITORPOWER as usize, 2);
-    }
+    // Delay briefly so the mouse click release / micro-movement doesn't immediately wake the display.
+    std::thread::spawn(|| {
+        std::thread::sleep(std::time::Duration::from_millis(800));
+        unsafe {
+            SendMessageW(HWND_BROADCAST, WM_SYSCOMMAND, SC_MONITORPOWER as usize, 2);
+        }
+    });
     Ok(())
 }
 
