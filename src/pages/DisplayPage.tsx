@@ -53,7 +53,13 @@ export function DisplayPage({
           />
         </div>
         <div className="row">
-          <span>Color Temperature ({display.settings.color_temp_kelvin}K)</span>
+          <span>
+            Color Temperature (
+            {display.settings.night_shift_enabled
+              ? `${display.settings.color_temp_kelvin}K`
+              : "6500K · Off"}
+            )
+          </span>
           <input
             className="kelvin-slider"
             type="range"
@@ -61,10 +67,17 @@ export function DisplayPage({
             max={6500}
             step={100}
             value={display.settings.color_temp_kelvin}
-            onChange={(e) =>
-              updateDisplay("color_temp_kelvin", Number(e.target.value))
-            }
-            style={{ width: 220 }}
+            onChange={(e) => {
+              const kelvin = Number(e.target.value);
+              const next = {
+                ...display.settings,
+                night_shift_enabled: true,
+                color_temp_kelvin: kelvin,
+              };
+              setDisplay((prev) => ({ ...prev, settings: next, active_kelvin: kelvin }));
+              invoke<DisplaySnapshot>("update_display_settings", { settings: next }).catch(() => {});
+            }}
+            style={{ width: 220, opacity: display.settings.night_shift_enabled ? 1 : 0.65 }}
           />
         </div>
         <div className="row">
@@ -86,7 +99,7 @@ export function DisplayPage({
               className={`btn ${!display.settings.night_shift_enabled ? "active" : ""}`}
               onClick={onResetDisplay}
             >
-              Reset (6500K)
+              Daylight (6500K)
             </button>
           </div>
         </div>
