@@ -3,88 +3,142 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>What Is the 20-20-20 Rule? — Free Eye Strain Guide | EyeGuard</title>
+    <title>Complete Guide to the 20-20-20 Rule for Digital Eye Strain | EyeGuard</title>
     <meta
       name="description"
-      content="Learn how the 20-20-20 rule prevents digital eye strain, headaches, and dry eyes — and automate it for free with EyeGuard on Windows, macOS & Linux."
+      content="A complete, practical guide to the 20-20-20 rule: why digital eye strain happens, step-by-step routine, desk setup tips, common mistakes, FAQs, and how to automate breaks for free with EyeGuard."
     />
     <link rel="canonical" href="https://akshay-tare.github.io/EyeGuard/20-20-20-rule.html" />
     <style>
       :root {
         --bg: #080d13;
-        --card: rgba(19, 28, 39, 0.72);
+        --card: rgba(19, 28, 39, 0.78);
         --border: rgba(148, 163, 184, 0.14);
         --text: #f1f5f9;
-        --muted: #94a3b8;
-        --blue: #0ea5e9;
-        --green: #10b981;
+        --muted: #9aa9bd;
+        --accent: #38bdf8;
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+        font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
         color: var(--text);
         background:
-          radial-gradient(circle at 20% 0%, rgba(14, 165, 233, 0.16), transparent 40%),
-          radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.14), transparent 42%),
+          radial-gradient(circle at 15% 0%, rgba(14, 165, 233, 0.16), transparent 38%),
+          radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.13), transparent 42%),
           var(--bg);
-        line-height: 1.7;
+        line-height: 1.75;
       }
-      .container { max-width: 820px; margin: 0 auto; padding: 36px 24px 72px; }
-      a { color: #38bdf8; text-decoration: none; }
+      .container { max-width: 840px; margin: 0 auto; padding: 36px 24px 80px; }
+      nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; font-size: 14px; }
+      a { color: var(--accent); text-decoration: none; }
       a:hover { text-decoration: underline; }
+      h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 16px; }
+      h2 { font-size: 24px; margin: 38px 0 12px; letter-spacing: -0.015em; }
+      h3 { font-size: 18px; margin: 22px 0 8px; }
+      p, li { color: var(--muted); font-size: 16px; }
+      .lead { font-size: 18.5px; color: #cbd5e1; margin-bottom: 28px; }
       .card {
-        padding: 28px;
+        padding: 26px 28px;
         border-radius: 18px;
         background: var(--card);
         border: 1px solid var(--border);
         margin: 22px 0;
       }
-      h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.15; letter-spacing: -0.02em; }
-      h2 { margin-top: 0; font-size: 22px; }
-      p, li { color: var(--muted); }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0; }
+      .stat { padding: 20px; border-radius: 14px; background: var(--card); border: 1px solid var(--border); text-align: center; }
+      .stat strong { display: block; font-size: 30px; color: #38bdf8; }
       .btn {
-        display: inline-flex;
-        padding: 12px 20px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #0284c7, #059669);
-        color: #fff;
-        font-weight: 600;
-        text-decoration: none;
+        display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px;
+        background: linear-gradient(135deg, #0284c7, #059669); color: #fff; font-weight: 600; text-decoration: none;
       }
       .btn:hover { text-decoration: none; filter: brightness(1.08); }
+      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 14px; }
+      @media (max-width: 700px) { .grid-3 { grid-template-columns: 1fr; } }
     </style>
   </head>
   <body>
     <div class="container">
-      <p><a href="./">← Back to EyeGuard</a></p>
-      <h1>What Is the 20-20-20 Rule?</h1>
+      <nav>
+        <a href="./">← Back to EyeGuard</a>
+        <a href="https://github.com/akshay-tare/EyeGuard/releases">Download Free</a>
+      </nav>
+
+      <h1>The Complete Guide to the 20-20-20 Rule for Digital Eye Strain</h1>
+      <p class="lead">
+        Whether you write code for 8 hours a day, study on a laptop, or edit video late at night,
+        your eyes were never built to lock onto a glowing rectangle two feet away all day.
+        The <strong>20-20-20 rule</strong> is the simplest, most widely recommended habit to stop
+        digital eye strain before it turns into dry eyes, blurred focus, or evening headaches.
+      </p>
+
+      <div class="grid-3">
+        <div class="stat"><strong>20 min</strong><span>Focus on screen work</span></div>
+        <div class="stat"><strong>20 ft</strong><span>Look into the distance</span></div>
+        <div class="stat"><strong>20 sec</strong><span>Let eye muscles relax</span></div>
+      </div>
+
+      <h2>Why Staring at Screens Hurts Your Eyes</h2>
       <p>
-        Staring at screens for hours strains the tiny focusing muscles inside your eyes and cuts
-        your blink rate in half — leading to dry eyes, blurred vision, and headaches.
+        When you look at something close up, tiny ciliary muscles inside each eye contract to curve
+        the lens and keep text sharp. Holding that contraction for hours without a break causes
+        <strong>accommodative fatigue</strong> — much like holding a light dumbbell straight out in
+        front of you for an entire afternoon.
+      </p>
+      <p>
+        At the same time, research consistently shows that people blink roughly <strong>50% less
+        often</strong> while reading on a screen. Fewer blinks mean your tear film evaporates faster,
+        creating that familiar gritty, burning sensation by late afternoon.
       </p>
 
       <div class="card">
-        <h2>How It Works</h2>
-        <ul>
-          <li><strong>Every 20 minutes</strong> of screen work</li>
-          <li><strong>Look 20 feet away</strong> (out a window or across the room)</li>
-          <li><strong>For 20 seconds</strong> so your eye muscles fully relax</li>
-        </ul>
+        <h2>Step-by-Step: How to Practice the 20-20-20 Rule</h2>
+        <ol>
+          <li><strong>Work normally for 20 minutes.</strong> Don't rely on willpower to track time — use a quiet background reminder like EyeGuard.</li>
+          <li><strong>Shift your gaze 20 feet away (about 6 meters).</strong> Look out a window at trees, buildings, or down a long hallway.</li>
+          <li><strong>Relax your focus for a full 20 seconds.</strong> Let your eyes blink slowly 4–5 times and drop your shoulders while you wait.</li>
+          <li><strong>Return smoothly.</strong> You'll notice text feels sharper and your forehead feels less tense.</li>
+        </ol>
+      </div>
+
+      <h2>Common Mistakes People Make</h2>
+      <ul>
+        <li><strong>Checking your phone during the break.</strong> Switching from a laptop to a phone doesn't relax your eyes — it forces them to focus even closer.</li>
+        <li><strong>Skipping breaks when "in the zone."</strong> That's exactly when eye fatigue builds fastest. Use a gentle timer with optional <em>Strict Mode</em> when you need consistency.</li>
+        <li><strong>Ignoring screen brightness and color temperature.</strong> At night, a bright 6500K screen in a dark room amplifies glare. Pair breaks with a warm <a href="blue-light-filter-windows.html">blue light filter</a>.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="card">
+        <h3>Does it really have to be exactly 20 feet?</h3>
+        <p>No. The goal is simply to look at something far enough away that your eye muscles disengage from near focus. Looking out a window at the sky or across a large room works great.</p>
+        <h3>Can I use 25/5 or 50/10 instead?</h3>
+        <p>Yes. Longer focus intervals like <a href="pomodoro-eye-breaks.html">Pomodoro 25/5 and Deep Work 50/10</a> are great for deep work — just make sure you take a real screen-free break when the timer ends.</p>
+        <h3>What if I don't have time to track every 20 minutes?</h3>
+        <p>Automate it. A lightweight system-tray app handles the countdown silently, pauses during games or meetings, and reminds you only when you've actually been at the screen.</p>
       </div>
 
       <div class="card">
-        <h2>Automate It for Free with EyeGuard</h2>
+        <h2>Automate the 20-20-20 Rule for Free</h2>
         <p>
           <strong>EyeGuard</strong> is a free, open-source, privacy-first desktop app for Windows,
-          macOS, and Linux that runs silently in your system tray and guides every 20-20-20 break
-          with Night Shift color temperature, RGB/Gamma calibration, and 16 curated wellness tips.
+          macOS, and Linux. It includes a multi-monitor break overlay with 16 curated wellness tips,
+          Night Shift color temperature, RGB/Gamma calibration, global hotkeys, and zero telemetry.
         </p>
         <p style="margin-top: 18px;">
           <a class="btn" href="https://github.com/akshay-tare/EyeGuard/releases">
             ⬇ Download EyeGuard Free
           </a>
         </p>
+      </div>
+
+      <h2>More Eye Health Guides</h2>
+      <div class="links">
+        <a href="blue-light-filter-windows.html">Blue Light Filter for Windows →</a>
+        <a href="digital-eye-strain-guide.html">Digital Eye Strain Guide →</a>
+        <a href="pomodoro-eye-breaks.html">Pomodoro with Eye Breaks →</a>
+        <a href="desk-ergonomics.html">Desk Ergonomics Checklist →</a>
+        <a href="eyeguard-vs-stretchly.html">EyeGuard vs Stretchly →</a>
       </div>
     </div>
   </body>
