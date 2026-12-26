@@ -70,13 +70,22 @@ export function DisplayPage({
         <div className="row">
           <span>Presets</span>
           <div className="segmented">
-            <button className="btn" onClick={() => applyPreset(3200)}>
+            <button
+              className={`btn ${display.settings.night_shift_enabled && display.settings.color_temp_kelvin === 3200 ? "active" : ""}`}
+              onClick={() => applyPreset(3200)}
+            >
               Warm (3200K)
             </button>
-            <button className="btn" onClick={() => applyPreset(4200)}>
+            <button
+              className={`btn ${display.settings.night_shift_enabled && display.settings.color_temp_kelvin === 4200 ? "active" : ""}`}
+              onClick={() => applyPreset(4200)}
+            >
               Evening (4200K)
             </button>
-            <button className="btn" onClick={onResetDisplay}>
+            <button
+              className={`btn ${!display.settings.night_shift_enabled ? "active" : ""}`}
+              onClick={onResetDisplay}
+            >
               Reset (6500K)
             </button>
           </div>

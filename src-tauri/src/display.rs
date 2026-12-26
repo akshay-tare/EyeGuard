@@ -151,7 +151,10 @@ fn set_gamma_ramp(
     use windows_sys::Win32::UI::ColorSystem::SetDeviceGammaRamp;
 
     let (r_mul, g_mul, b_mul) = kelvin_to_rgb(kelvin);
-    let dim = (brightness_percent.clamp(10, 100) as f64) / 100.0;
+    // Windows SetDeviceGammaRamp rejects ramps whose values drop too far below linear
+    // (returning FALSE on many GPU drivers). Map UI 10–100% into a safe 55–100% gamma range.
+    let ui_dim = (brightness_percent.clamp(10, 100) as f64 - 10.0) / 90.0;
+    let dim = 0.55 + ui_dim * 0.45;
     let r_bal = (red_balance.clamp(50, 100) as f64) / 100.0;
     let g_bal = (green_balance.clamp(50, 100) as f64) / 100.0;
     let b_bal = (blue_balance.clamp(50, 100) as f64) / 100.0;
@@ -168,6 +171,11 @@ fn set_gamma_ramp(
         ramp[0][i] = (base * r_mul * r_bal).round().clamp(0.0, 65535.0) as u16;
         ramp[1][i] = (base * g_mul * g_bal).round().clamp(0.0, 65535.0) as u16;
         ramp[2][i] = (base * b_mul * b_bal).round().clamp(0.0, 65535.0) as u16;
+        if i > 0 {
+            ramp[0][i] = ramp[0][i].max(ramp[0][i - 1]);
+            ramp[1][i] = ramp[1][i].max(ramp[1][i - 1]);
+            ramp[2][i] = ramp[2][i].max(ramp[2][i - 1]);
+        }
     }
 
     unsafe {
@@ -176,6 +184,9 @@ fn set_gamma_ramp(
             return false;
         }
         let ok = SetDeviceGammaRamp(hdc, ramp.as_ptr() as *const _);
+        if ok == 0 {
+            eprintln!("[EyeGuard] SetDeviceGammaRamp returned FALSE (k={kelvin}, b={brightness_percent}, rgb={red_balance}/{green_balance}/{blue_balance}, g={gamma_curve})");
+        }
         ReleaseDC(std::ptr::null_mut(), hdc);
         ok != 0
     }
