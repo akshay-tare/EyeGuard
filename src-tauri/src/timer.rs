@@ -1,3 +1,11 @@
+//! Core 20-20-20 break timer engine for EyeGuard.
+//! Runs a 1-second background Tokio loop that handles:
+//! - Active / Break / Paused / Idle / Fullscreen states
+//! - Windows idle (`GetLastInputInfo`) and fullscreen (`SHQueryUserNotificationState`) detection
+//! - Multi-monitor break overlay windows
+//! - Local-time Night Shift schedule checks
+//! - Running-app discovery with real Windows `.exe` icons
+
 use crate::display::DisplayState;
 use crate::stats::StatsState;
 use serde::{Deserialize, Serialize};

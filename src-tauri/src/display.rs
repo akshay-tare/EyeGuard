@@ -1,3 +1,8 @@
+//! Display & Night Shift controller for EyeGuard.
+//! Uses Windows `GetDeviceGammaRamp` / `SetDeviceGammaRamp` to adjust color temperature
+//! and brightness dimming, backs up the original ramp to restore on Quit, and saves
+//! user preferences to `eyeguard-display.json`.
+
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};

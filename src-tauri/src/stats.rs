@@ -1,3 +1,7 @@
+//! Local usage stats and streak tracking for EyeGuard.
+//! Persists daily active screen seconds, completed breaks, and skipped breaks to
+//! `eyeguard-stats.json` inside the app's local data directory, and supports CSV/JSON export.
+
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::PathBuf;

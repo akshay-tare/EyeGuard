@@ -33,6 +33,10 @@ function playSoftChime() {
   }
 }
 
+/**
+ * Built-in guided eye-care exercises rotated on each break.
+ * User-defined reminders from `localStorage` ("eyeguard-custom-messages") are appended to this pool.
+ */
 const EXERCISES = [
   {
     title: "20-20-20 Distant Focus",

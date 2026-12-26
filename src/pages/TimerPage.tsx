@@ -19,6 +19,12 @@ interface TimerPageProps {
   setCustomMessages: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
+/**
+ * Breaks & Timer configuration page organized into three cards:
+ * 1) Schedule & Presets (20-20-20, Pomodoro, Deep Work)
+ * 2) Break Behavior & Audio (auto-pause, Strict Mode, chime)
+ * 3) Exclusions & Custom Reminders (searchable app picker with real Windows icons)
+ */
 export function TimerPage({
   timer,
   setTimer,

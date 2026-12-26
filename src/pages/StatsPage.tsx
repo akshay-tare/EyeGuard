@@ -16,6 +16,10 @@ function downloadText(content: string, filename: string, mime: string) {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * Stats & Insights page showing today's active screen time, break streaks,
+ * a 7-day bar chart of completed breaks, and CSV/JSON export actions.
+ */
 export function StatsPage({ stats }: StatsPageProps) {
   const maxBreaks = Math.max(
     1,

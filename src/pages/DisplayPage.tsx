@@ -12,6 +12,10 @@ interface DisplayPageProps {
   onResetDisplay: () => void;
 }
 
+/**
+ * Display & Night Shift page for controlling Windows color temperature (`SetDeviceGammaRamp`),
+ * software brightness dimming, quick warmth presets, and local-time scheduling.
+ */
 export function DisplayPage({
   display,
   setDisplay,

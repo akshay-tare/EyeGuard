@@ -9,6 +9,10 @@ interface SettingsPageProps {
   setAutostart: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+/**
+ * Settings page for appearance (light/dark theme), system tray status,
+ * Windows startup toggle, global hotkey reference, and Buy Me a Coffee support link.
+ */
 export function SettingsPage({
   theme,
   onToggleTheme,

@@ -8,6 +8,10 @@ interface DashboardPageProps {
   progressDeg: number;
 }
 
+/**
+ * Main overview page displaying the live 20-20-20 countdown ring,
+ * daily break goal progress bar, cadence summary, and active display filter.
+ */
 export function DashboardPage({
   timer,
   display,

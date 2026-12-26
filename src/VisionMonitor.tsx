@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Camera, CameraOff, ShieldCheck } from "lucide-react";
 
+/**
+ * Opt-in, 100% local webcam monitor page.
+ * All camera frames stay strictly inside the user's device (no uploads or cloud calls).
+ * Users can pick a camera device and configure blink-rate, distance, and posture thresholds.
+ */
 export function VisionMonitor() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
