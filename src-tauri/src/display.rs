@@ -230,6 +230,14 @@ impl DisplayState {
         }
     }
 
+    pub fn toggle_night_shift(&self) -> DisplaySnapshot {
+        let mut inner = self.inner.lock().unwrap_or_else(|e| e.into_inner());
+        inner.settings.night_shift_enabled = !inner.settings.night_shift_enabled;
+        DisplayState::apply_current(&mut inner);
+        DisplayState::save_config(&inner);
+        DisplayState::snapshot_from(&inner)
+    }
+
     /// Evaluate the Night Shift schedule for the given hour (0–23) and apply if changed.
     pub fn apply_schedule_for_hour(&self, hour: u32) {
         if let Ok(mut inner) = self.inner.lock() {

@@ -9,7 +9,7 @@ use stats::StatsState;
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    Manager, WindowEvent,
+    Manager, WindowEvent, Emitter,
 };
 use timer::TimerState;
 
@@ -73,9 +73,20 @@ pub fn run() {
             let show_item = MenuItem::with_id(app, "show", "Open EyeGuard", true, None::<&str>)?;
             let break_item =
                 MenuItem::with_id(app, "break_now", "Take Break Now", true, None::<&str>)?;
+            let night_shift_item =
+                MenuItem::with_id(app, "night_shift", "Toggle Night Shift", true, None::<&str>)?;
             let pause_item = MenuItem::with_id(app, "pause", "Pause 1 hour", true, None::<&str>)?;
             let quit_item = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&show_item, &break_item, &pause_item, &quit_item])?;
+            let menu = Menu::with_items(
+                app,
+                &[
+                    &show_item,
+                    &break_item,
+                    &night_shift_item,
+                    &pause_item,
+                    &quit_item,
+                ],
+            )?;
 
             let mut tray_builder = TrayIconBuilder::new()
                 .menu(&menu)
@@ -93,6 +104,11 @@ pub fn run() {
                         tauri::async_runtime::spawn(async move {
                             let _ = state.trigger_break_with_app(&app_handle).await;
                         });
+                    }
+                    "night_shift" => {
+                        let display = app.state::<DisplayState>().inner().clone();
+                        let snapshot = display.toggle_night_shift();
+                        let _ = app.emit("display-updated", &snapshot);
                     }
                     "pause" => {
                         let app_handle = app.clone();
