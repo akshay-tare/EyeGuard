@@ -103,10 +103,10 @@ body,
   border-radius: 11px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #0ea5e9, #10b981);
-  color: #06131c;
+  background: linear-gradient(135deg, #0284c7, #059669);
+  color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.32);
 }
 
 .brand-text h1 {
@@ -261,16 +261,16 @@ body,
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0ea5e9, #10b981);
-  color: #06131c;
+  background: linear-gradient(135deg, #0284c7, #059669);
+  color: #ffffff;
   border-color: transparent;
   font-weight: 600;
-  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.22);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
 }
 
 .btn-primary:hover {
-  filter: brightness(1.07);
-  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  filter: brightness(1.08);
+  background: linear-gradient(135deg, #0284c7, #059669);
 }
 
 .nav-section-label {
@@ -320,13 +320,13 @@ body,
 }
 
 .toggle input:checked + .toggle-slider {
-  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  background: linear-gradient(135deg, #0284c7, #059669);
   border-color: transparent;
 }
 
 .toggle input:checked + .toggle-slider::before {
   transform: translateX(18px);
-  background: #06131c;
+  background: #ffffff;
 }
 
 .segmented {

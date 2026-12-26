@@ -570,150 +570,167 @@ function App() {
           )}
 
           {activePage === "timer" && (
-            <div className="card stack">
-              <div>
-                <h3 className="card-title">20-20-20 Break Schedule</h3>
-                <p className="card-subtitle">
-                  Changes apply immediately to the running Rust timer engine.
-                </p>
-              </div>
-              <div className="row">
-                <span>Work interval (minutes)</span>
-                <input
-                  className="input-num"
-                  type="number"
-                  min={1}
-                  max={120}
-                  value={timer.settings.work_minutes}
-                  onChange={(e) =>
-                    updateSetting("work_minutes", Math.max(1, Number(e.target.value) || 20))
-                  }
-                />
-              </div>
-              <div className="row">
-                <span>Break duration (seconds)</span>
-                <input
-                  className="input-num"
-                  type="number"
-                  min={5}
-                  max={300}
-                  value={timer.settings.break_seconds}
-                  onChange={(e) =>
-                    updateSetting("break_seconds", Math.max(5, Number(e.target.value) || 20))
-                  }
-                />
-              </div>
-              <div className="row">
-                <span>Idle auto-pause timeout (seconds)</span>
-                <input
-                  className="input-num"
-                  type="number"
-                  min={30}
-                  max={3600}
-                  value={timer.settings.idle_timeout_seconds}
-                  onChange={(e) =>
-                    updateSetting(
-                      "idle_timeout_seconds",
-                      Math.max(30, Number(e.target.value) || 300),
-                    )
-                  }
-                />
-              </div>
-              <div className="row">
-                <span>Auto-pause when idle</span>
-                <input
-                  type="checkbox"
-                  checked={timer.settings.auto_pause_idle}
-                  onChange={(e) => updateSetting("auto_pause_idle", e.target.checked)}
-                />
-              </div>
-              <div className="row">
-                <span>Presets</span>
-                <div style={{ display: "flex", gap: 8 }}>
-                  <button
-                    className="btn"
-                    onClick={() => {
-                      const next = {
-                        ...timer.settings,
-                        work_minutes: 20,
-                        break_seconds: 20,
-                      };
-                      invoke<TimerSnapshot>("update_timer_settings", { settings: next })
-                        .then(setTimer)
-                        .catch(() => {});
-                    }}
-                  >
-                    20-20-20
-                  </button>
-                  <button
-                    className="btn"
-                    onClick={() => {
-                      const next = {
-                        ...timer.settings,
-                        work_minutes: 25,
-                        break_seconds: 300,
-                      };
-                      invoke<TimerSnapshot>("update_timer_settings", { settings: next })
-                        .then(setTimer)
-                        .catch(() => {});
-                    }}
-                  >
-                    Pomodoro 25/5
-                  </button>
-                  <button
-                    className="btn"
-                    onClick={() => {
-                      const next = {
-                        ...timer.settings,
-                        work_minutes: 50,
-                        break_seconds: 600,
-                      };
-                      invoke<TimerSnapshot>("update_timer_settings", { settings: next })
-                        .then(setTimer)
-                        .catch(() => {});
-                    }}
-                  >
-                    Deep Work 50/10
-                  </button>
+            <div className="stack">
+              <div className="card">
+                <div className="row" style={{ paddingTop: 0 }}>
+                  <div>
+                    <h3 className="card-title">Schedule & Presets</h3>
+                    <p className="card-subtitle">
+                      Changes apply immediately to the running Rust timer engine.
+                    </p>
+                  </div>
+                  <div className="segmented">
+                    <button
+                      className={`btn ${timer.settings.work_minutes === 20 && timer.settings.break_seconds === 20 ? "active" : ""}`}
+                      onClick={() => {
+                        const next = { ...timer.settings, work_minutes: 20, break_seconds: 20 };
+                        invoke<TimerSnapshot>("update_timer_settings", { settings: next })
+                          .then(setTimer)
+                          .catch(() => {});
+                      }}
+                    >
+                      20-20-20
+                    </button>
+                    <button
+                      className={`btn ${timer.settings.work_minutes === 25 && timer.settings.break_seconds === 300 ? "active" : ""}`}
+                      onClick={() => {
+                        const next = { ...timer.settings, work_minutes: 25, break_seconds: 300 };
+                        invoke<TimerSnapshot>("update_timer_settings", { settings: next })
+                          .then(setTimer)
+                          .catch(() => {});
+                      }}
+                    >
+                      Pomodoro 25/5
+                    </button>
+                    <button
+                      className={`btn ${timer.settings.work_minutes === 50 && timer.settings.break_seconds === 600 ? "active" : ""}`}
+                      onClick={() => {
+                        const next = { ...timer.settings, work_minutes: 50, break_seconds: 600 };
+                        invoke<TimerSnapshot>("update_timer_settings", { settings: next })
+                          .then(setTimer)
+                          .catch(() => {});
+                      }}
+                    >
+                      Deep Work 50/10
+                    </button>
+                  </div>
+                </div>
+                <div className="grid-3" style={{ marginTop: 14 }}>
+                  <div>
+                    <p className="card-subtitle" style={{ marginBottom: 6 }}>
+                      Work interval (min)
+                    </p>
+                    <input
+                      className="input-num"
+                      style={{ width: "100%" }}
+                      type="number"
+                      min={1}
+                      max={120}
+                      value={timer.settings.work_minutes}
+                      onChange={(e) =>
+                        updateSetting("work_minutes", Math.max(1, Number(e.target.value) || 20))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <p className="card-subtitle" style={{ marginBottom: 6 }}>
+                      Break duration (sec)
+                    </p>
+                    <input
+                      className="input-num"
+                      style={{ width: "100%" }}
+                      type="number"
+                      min={5}
+                      max={600}
+                      value={timer.settings.break_seconds}
+                      onChange={(e) =>
+                        updateSetting("break_seconds", Math.max(5, Number(e.target.value) || 20))
+                      }
+                    />
+                  </div>
+                  <div>
+                    <p className="card-subtitle" style={{ marginBottom: 6 }}>
+                      Daily break goal
+                    </p>
+                    <input
+                      className="input-num"
+                      style={{ width: "100%" }}
+                      type="number"
+                      min={1}
+                      max={60}
+                      value={dailyGoal}
+                      onChange={(e) =>
+                        setDailyGoal(Math.max(1, Math.min(60, Number(e.target.value) || 12)))
+                      }
+                    />
+                  </div>
                 </div>
               </div>
-              <div className="row">
-                <span>Auto-pause during fullscreen apps / presentations</span>
-                <input
-                  type="checkbox"
-                  checked={timer.settings.auto_pause_fullscreen}
-                  onChange={(e) => updateSetting("auto_pause_fullscreen", e.target.checked)}
-                />
+
+              <div className="card">
+                <h3 className="card-title" style={{ marginBottom: 4 }}>
+                  Break Behavior & Audio
+                </h3>
+                <div className="row">
+                  <div>
+                    <div>Auto-pause when idle</div>
+                    <p className="card-subtitle">Pause countdown after no keyboard/mouse activity.</p>
+                  </div>
+                  <Toggle
+                    checked={timer.settings.auto_pause_idle}
+                    onChange={(next) => updateSetting("auto_pause_idle", next)}
+                  />
+                </div>
+                <div className="row">
+                  <span>Idle auto-pause timeout (seconds)</span>
+                  <input
+                    className="input-num"
+                    type="number"
+                    min={30}
+                    max={3600}
+                    value={timer.settings.idle_timeout_seconds}
+                    onChange={(e) =>
+                      updateSetting(
+                        "idle_timeout_seconds",
+                        Math.max(30, Number(e.target.value) || 300),
+                      )
+                    }
+                  />
+                </div>
+                <div className="row">
+                  <div>
+                    <div>Auto-pause during fullscreen apps</div>
+                    <p className="card-subtitle">Games, movies, and presentations stay uninterrupted.</p>
+                  </div>
+                  <Toggle
+                    checked={timer.settings.auto_pause_fullscreen}
+                    onChange={(next) => updateSetting("auto_pause_fullscreen", next)}
+                  />
+                </div>
+                <div className="row">
+                  <div>
+                    <div>Strict Mode</div>
+                    <p className="card-subtitle">Hide Skip & Snooze buttons until the break completes.</p>
+                  </div>
+                  <Toggle
+                    checked={timer.settings.strict_mode}
+                    onChange={(next) => updateSetting("strict_mode", next)}
+                  />
+                </div>
+                <div className="row">
+                  <div>
+                    <div>Gentle break chime</div>
+                    <p className="card-subtitle">Play a soft 528 Hz tone when a break starts.</p>
+                  </div>
+                  <Toggle
+                    checked={timer.settings.break_sound}
+                    onChange={(next) => updateSetting("break_sound", next)}
+                  />
+                </div>
               </div>
-              <div className="row">
-                <span>Strict Mode (hide Skip & Snooze during breaks)</span>
-                <input
-                  type="checkbox"
-                  checked={timer.settings.strict_mode}
-                  onChange={(e) => updateSetting("strict_mode", e.target.checked)}
-                />
-              </div>
-              <div className="row">
-                <span>Play gentle chime when break starts</span>
-                <input
-                  type="checkbox"
-                  checked={timer.settings.break_sound}
-                  onChange={(e) => updateSetting("break_sound", e.target.checked)}
-                />
-              </div>
-              <div className="row">
-                <span>Daily break goal</span>
-                <input
-                  className="input-num"
-                  type="number"
-                  min={1}
-                  max={60}
-                  value={dailyGoal}
-                  onChange={(e) =>
-                    setDailyGoal(Math.max(1, Math.min(60, Number(e.target.value) || 12)))
-                  }
-                />
-              </div>
+
+              <div className="card stack">
+                <h3 className="card-title">Exclusions & Custom Reminders</h3>
               <div className="row" style={{ flexDirection: "column", alignItems: "stretch", gap: 10 }}>
                 <span>Excluded apps (select a running app or type .exe)</span>
                 <div style={{ display: "flex", gap: 8, position: "relative" }}>
@@ -924,6 +941,7 @@ function App() {
                   </div>
                 )}
               </div>
+            </div>
             </div>
           )}
 
