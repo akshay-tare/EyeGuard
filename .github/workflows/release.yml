@@ -63,8 +63,41 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: v__VERSION__
-          releaseName: "EyeGuard v__VERSION__"
-          releaseBody: "Automated cross-platform build for Windows, macOS, and Linux. See assets below."
+          releaseName: "EyeGuard v__VERSION__ — Screen Eye Health"
+          releaseBody: |
+            <div align="center">
+
+            ### Protect your eyes. Build calmer screen habits. Keep 100% of your data local.
+
+            [![User Guide](https://img.shields.io/badge/Docs-User%20Guide-10b981?style=for-the-badge)](https://github.com/akshay-tare/EyeGuard/blob/main/docs/USER_GUIDE.md)
+            [![Developer Guide](https://img.shields.io/badge/Docs-Developer%20Guide-a78bfa?style=for-the-badge)](https://github.com/akshay-tare/EyeGuard/blob/main/docs/DEVELOPER_GUIDE.md)
+            [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/akshaytare)
+
+            </div>
+
+            ---
+
+            ## Highlights
+
+            - **20-20-20 Break Timer** — Presets for **20-20-20**, **Pomodoro 25/5**, and **Deep Work 50/10** with Strict Mode & daily goals.
+            - **Multi-Monitor Break Overlay** — Glassmorphic overlay across all displays with a **16-tip wellness library**, **Screen Off**, **`-5m / -1m / +1m / +2m / +5m / +10m`** pills, and a minimal two-note harmonic bell.
+            - **Display Profiles & Night Shift** — One-click **Work**, **Browsing**, **Reading**, **Movie**, **Gaming**, and persistent **Custom** profiles with local-time scheduling.
+            - **RGB & Gamma Calibration** — Zero-lag GPU gamma controls auto-reapplied after monitor wake, plus **Reset All Display**.
+            - **Smart Auto-Pause & App Exclusions** — Idle & fullscreen detection + searchable running-app picker with real Windows `.exe` icons.
+            - **Global Hotkeys** — `Ctrl+Alt+B` (Break Now) and `Ctrl+Alt+P` (Pause 1 hour).
+            - **Stats, Streaks & Export** — 7-day chart, streaks, and one-click **CSV / JSON** export.
+            - **100% Privacy-First** — Local JSON storage, zero telemetry, opt-in on-device webcam preview.
+
+            ## Downloads
+
+            | Platform | Installer |
+            | :--- | :--- |
+            | **Windows (x64)** | `.exe` (NSIS Setup) or `.msi` |
+            | **macOS** | `.dmg` |
+            | **Linux** | `.AppImage` or `.deb` |
+
+            ---
+            *MIT License © 2026 [Akshay Tare](https://github.com/akshay-tare)*
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
