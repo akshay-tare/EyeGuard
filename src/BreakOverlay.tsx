@@ -157,7 +157,13 @@ export function BreakOverlay() {
           </div>
         </div>
         <h1>{currentTip.title}</h1>
-        <p>{currentTip.tip}</p>
+        <p style={{ marginBottom: 10 }}>{currentTip.tip}</p>
+        <p style={{ fontSize: 13, marginBottom: 26, opacity: 0.75 }}>
+          Break ends in{" "}
+          <strong>
+            {remaining >= 60 ? formatMMSS(remaining) : `${remaining}s`}
+          </strong>
+        </p>
         <div className="overlay-actions">
           <button
             className="btn"
