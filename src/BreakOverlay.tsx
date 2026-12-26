@@ -133,6 +133,20 @@ export function BreakOverlay() {
 
   return (
     <div className="overlay-root" style={{ position: "relative" }}>
+      <span
+        className="badge"
+        style={{
+          position: "fixed",
+          top: 28,
+          left: 28,
+          background: "rgba(21, 30, 40, 0.65)",
+          backdropFilter: "blur(10px)",
+          color: "var(--text-muted)",
+          borderColor: "var(--border)",
+        }}
+      >
+        Tip {((completedCount + tipOffset) % HEALTH_TIPS.length) + 1} / {HEALTH_TIPS.length}
+      </span>
       <button
         className="btn"
         style={{
@@ -181,7 +195,7 @@ export function BreakOverlay() {
             {remaining >= 60 ? formatMMSS(remaining) : `${remaining}s`}
           </strong>
         </p>
-        <div style={{ display: "flex", gap: 6, marginBottom: 20, flexWrap: "wrap", justifyContent: "center" }}>
+        <div className="segmented" style={{ marginBottom: 22, flexWrap: "wrap", justifyContent: "center" }}>
           {[
             { label: "-5m", secs: -300 },
             { label: "-1m", secs: -60 },
@@ -197,7 +211,7 @@ export function BreakOverlay() {
               style={{
                 padding: "5px 10px",
                 fontSize: 12,
-                opacity: opt.secs < 0 && remaining <= 20 ? 0.45 : 1,
+                opacity: opt.secs < 0 && remaining <= 20 ? 0.4 : 1,
               }}
               onClick={() => invoke("extend_break", { seconds: opt.secs })}
             >
