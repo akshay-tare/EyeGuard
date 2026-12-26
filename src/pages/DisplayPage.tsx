@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { CalendarClock, Moon, RotateCcw, Sliders, Sun } from "lucide-react";
 import { Toggle } from "../components/Toggle";
@@ -133,6 +134,41 @@ export function DisplayPage({
     invoke<DisplaySnapshot>("update_display_settings", { settings: next }).catch(() => {});
   };
 
+  // Persist user's last custom settings whenever they aren't matching a built-in profile.
+  useEffect(() => {
+    if (activeProfileId === "custom") {
+      localStorage.setItem(
+        "eyeguard-custom-display-profile",
+        JSON.stringify({
+          night_shift_enabled: display.settings.night_shift_enabled,
+          color_temp_kelvin: display.settings.color_temp_kelvin,
+          brightness_percent: display.settings.brightness_percent,
+          red_balance: display.settings.red_balance,
+          green_balance: display.settings.green_balance,
+          blue_balance: display.settings.blue_balance,
+          gamma_curve: display.settings.gamma_curve,
+        }),
+      );
+    }
+  }, [activeProfileId, display.settings]);
+
+  const applySavedCustom = () => {
+    try {
+      const raw = localStorage.getItem("eyeguard-custom-display-profile");
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      const next = { ...display.settings, ...saved };
+      setDisplay((prev) => ({
+        ...prev,
+        settings: next,
+        active_kelvin: next.night_shift_enabled ? next.color_temp_kelvin : 6500,
+      }));
+      invoke<DisplaySnapshot>("update_display_settings", { settings: next }).catch(() => {});
+    } catch {
+      // Ignore malformed localStorage entry.
+    }
+  };
+
   return (
     <div className="stack">
       <div className="card">
@@ -153,8 +189,8 @@ export function DisplayPage({
             ))}
             <button
               className={`btn ${activeProfileId === "custom" ? "active" : ""}`}
-              disabled
-              style={{ opacity: activeProfileId === "custom" ? 1 : 0.6, cursor: "default" }}
+              onClick={applySavedCustom}
+              title="Switch back to your last saved custom settings"
             >
               Custom
             </button>
