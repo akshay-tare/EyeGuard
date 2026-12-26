@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { CalendarClock, Moon, Sun } from "lucide-react";
 import { Toggle } from "../components/Toggle";
 import type { DisplaySettings, DisplaySnapshot } from "../types";
 
@@ -38,7 +39,10 @@ export function DisplayPage({
       <div className="card stack">
         <div className="row" style={{ paddingTop: 0 }}>
           <div>
-            <h3 className="card-title">Night Shift (Color Temperature)</h3>
+            <h3 className="card-title" style={{ display: "flex", alignItems: "center", gap: 7 }}>
+              <Moon size={16} color="var(--warning)" />
+              Night Shift (Color Temperature)
+            </h3>
             <p className="card-subtitle">
               Uses Windows SetDeviceGammaRamp with automatic backup & restore on Quit.
             </p>
@@ -82,7 +86,10 @@ export function DisplayPage({
       <div className="card stack">
         <div className="row" style={{ paddingTop: 0 }}>
           <div>
-            <h3 className="card-title">Screen Brightness / Dimming</h3>
+            <h3 className="card-title" style={{ display: "flex", alignItems: "center", gap: 7 }}>
+              <Sun size={16} color="var(--accent)" />
+              Screen Brightness / Dimming
+            </h3>
             <p className="card-subtitle">{display.brightness_mode}</p>
           </div>
           <span className="badge">{display.settings.brightness_percent}%</span>
@@ -106,7 +113,10 @@ export function DisplayPage({
       <div className="card stack">
         <div className="row" style={{ paddingTop: 0 }}>
           <div>
-            <h3 className="card-title">Night Shift Schedule</h3>
+            <h3 className="card-title" style={{ display: "flex", alignItems: "center", gap: 7 }}>
+              <CalendarClock size={16} color="var(--success)" />
+              Night Shift Schedule
+            </h3>
             <p className="card-subtitle">
               Automatically enable warm color temperature during evening hours (local time).
             </p>

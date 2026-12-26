@@ -1,4 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
+import { Download, Flame, Timer, Trophy } from "lucide-react";
 import type { StatsSnapshot } from "../types";
 import { formatDuration } from "../utils/format";
 
@@ -30,19 +31,28 @@ export function StatsPage({ stats }: StatsPageProps) {
     <div className="stack">
       <div className="grid-3">
         <div className="card">
-          <p className="card-subtitle">Today's Screen Time</p>
+          <p className="card-subtitle" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <Timer size={14} color="var(--accent)" />
+            Today's Screen Time
+          </p>
           <div className="stat-value">
             {formatDuration(stats.today.screen_seconds)}
           </div>
           <p className="card-subtitle">Active non-idle time</p>
         </div>
         <div className="card">
-          <p className="card-subtitle">Current Streak</p>
+          <p className="card-subtitle" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <Flame size={14} color="var(--warning)" />
+            Current Streak
+          </p>
           <div className="stat-value">{stats.current_streak} days</div>
           <p className="card-subtitle">Best: {stats.best_streak} days</p>
         </div>
         <div className="card">
-          <p className="card-subtitle">Total Breaks Completed</p>
+          <p className="card-subtitle" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <Trophy size={14} color="var(--success)" />
+            Total Breaks Completed
+          </p>
           <div className="stat-value">{stats.total_breaks_completed}</div>
           <p className="card-subtitle">Saved locally in app data</p>
         </div>
@@ -65,6 +75,7 @@ export function StatsPage({ stats }: StatsPageProps) {
                   .catch(() => {});
               }}
             >
+              <Download size={14} />
               Export CSV
             </button>
             <button
@@ -77,6 +88,7 @@ export function StatsPage({ stats }: StatsPageProps) {
                   .catch(() => {});
               }}
             >
+              <Download size={14} />
               Export JSON
             </button>
           </div>
