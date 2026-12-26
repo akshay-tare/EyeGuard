@@ -166,6 +166,8 @@ export function BreakOverlay() {
         </p>
         <div style={{ display: "flex", gap: 6, marginBottom: 20, flexWrap: "wrap", justifyContent: "center" }}>
           {[
+            { label: "-5m", secs: -300 },
+            { label: "-1m", secs: -60 },
             { label: "+1m", secs: 60 },
             { label: "+2m", secs: 120 },
             { label: "+5m", secs: 300 },
@@ -174,7 +176,12 @@ export function BreakOverlay() {
             <button
               key={opt.secs}
               className="btn"
-              style={{ padding: "5px 10px", fontSize: 12 }}
+              disabled={opt.secs < 0 && remaining <= 20}
+              style={{
+                padding: "5px 10px",
+                fontSize: 12,
+                opacity: opt.secs < 0 && remaining <= 20 ? 0.45 : 1,
+              }}
               onClick={() => invoke("extend_break", { seconds: opt.secs })}
             >
               {opt.label}

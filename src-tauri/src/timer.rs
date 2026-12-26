@@ -532,14 +532,17 @@ pub async fn snooze_break(
 pub async fn extend_break(
     app: AppHandle,
     state: tauri::State<'_, TimerState>,
-    seconds: u32,
+    seconds: i32,
 ) -> Result<TimerSnapshot, String> {
     let snapshot = {
         let mut inner = state.inner.lock().await;
         if inner.phase == TimerPhase::Break {
-            let add = seconds.clamp(10, 3600);
-            inner.remaining_seconds = inner.remaining_seconds.saturating_add(add);
-            inner.total_seconds = inner.total_seconds.saturating_add(add);
+            let next = (inner.remaining_seconds as i64) + (seconds as i64);
+            let clamped = next.clamp(20, 3600) as u32;
+            if clamped > inner.total_seconds {
+                inner.total_seconds = clamped;
+            }
+            inner.remaining_seconds = clamped;
         }
         inner.snapshot()
     };
