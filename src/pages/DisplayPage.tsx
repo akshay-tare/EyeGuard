@@ -1,6 +1,18 @@
 import { useEffect } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { CalendarClock, Moon, RotateCcw, Sliders, Sun } from "lucide-react";
+import {
+  BookOpen,
+  Briefcase,
+  CalendarClock,
+  Film,
+  Gamepad2,
+  Globe,
+  Moon,
+  RotateCcw,
+  Sliders,
+  SlidersHorizontal,
+  Sun,
+} from "lucide-react";
 import { Toggle } from "../components/Toggle";
 import type { DisplaySettings, DisplaySnapshot } from "../types";
 
@@ -13,6 +25,14 @@ interface DisplayPageProps {
   ) => void;
   onResetDisplay: () => void;
 }
+
+const PROFILE_ICONS: Record<string, typeof Briefcase> = {
+  work: Briefcase,
+  browsing: Globe,
+  reading: BookOpen,
+  movie: Film,
+  gaming: Gamepad2,
+};
 
 const DISPLAY_PROFILES: {
   id: string;
@@ -178,20 +198,25 @@ export function DisplayPage({
             <p className="card-subtitle">One-click presets tuned for your activity.</p>
           </div>
           <div className="segmented" style={{ flexWrap: "wrap" }}>
-            {DISPLAY_PROFILES.map((p) => (
-              <button
-                key={p.id}
-                className={`btn ${activeProfileId === p.id ? "active" : ""}`}
-                onClick={() => applyProfile(p)}
-              >
-                {p.label}
-              </button>
-            ))}
+            {DISPLAY_PROFILES.map((p) => {
+              const Icon = PROFILE_ICONS[p.id] ?? Sliders;
+              return (
+                <button
+                  key={p.id}
+                  className={`btn ${activeProfileId === p.id ? "active" : ""}`}
+                  onClick={() => applyProfile(p)}
+                >
+                  <Icon size={14} />
+                  {p.label}
+                </button>
+              );
+            })}
             <button
               className={`btn ${activeProfileId === "custom" ? "active" : ""}`}
               onClick={applySavedCustom}
               title="Switch back to your last saved custom settings"
             >
+              <SlidersHorizontal size={14} />
               Custom
             </button>
           </div>
