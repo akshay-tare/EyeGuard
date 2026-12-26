@@ -176,15 +176,15 @@ function App() {
   };
 
   const updateDisplay = <K extends keyof DisplaySettings>(key: K, value: DisplaySettings[K]) => {
-    const next = { ...display.settings, [key]: value };
-    setDisplay((prev) => ({
-      ...prev,
-      settings: next,
-      active_kelvin: next.night_shift_enabled ? next.color_temp_kelvin : 6500,
-    }));
-    invoke<DisplaySnapshot>("update_display_settings", { settings: next })
-      .then(setDisplay)
-      .catch(() => {});
+    setDisplay((prev) => {
+      const next = { ...prev.settings, [key]: value };
+      invoke<DisplaySnapshot>("update_display_settings", { settings: next }).catch(() => {});
+      return {
+        ...prev,
+        settings: next,
+        active_kelvin: next.night_shift_enabled ? next.color_temp_kelvin : 6500,
+      };
+    });
   };
 
   const renderNavSection = (label: string, ids: PageId[]) => (

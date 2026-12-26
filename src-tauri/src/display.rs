@@ -217,6 +217,7 @@ impl DisplayState {
             if let Ok(raw) = std::fs::read_to_string(&path) {
                 if let Ok(saved) = serde_json::from_str::<DisplaySettings>(&raw) {
                     inner.settings = saved;
+                    DisplayState::apply_current(&mut inner);
                 }
             }
             inner.config_path = Some(path);
