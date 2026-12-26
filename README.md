@@ -12,6 +12,7 @@
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Support%20EyeGuard-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/akshaytare)
 [![User Guide](https://img.shields.io/badge/Docs-User%20Guide-10b981?style=for-the-badge)](docs/USER_GUIDE.md)
+[![Developer Guide](https://img.shields.io/badge/Docs-Developer%20Guide-a78bfa?style=for-the-badge)](docs/DEVELOPER_GUIDE.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](LICENSE)
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-0ea5e9?style=flat-square)](#download--install)
