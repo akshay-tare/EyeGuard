@@ -13,6 +13,74 @@ interface DisplayPageProps {
   onResetDisplay: () => void;
 }
 
+const DISPLAY_PROFILES: {
+  id: string;
+  label: string;
+  night_shift_enabled: boolean;
+  color_temp_kelvin: number;
+  brightness_percent: number;
+  red_balance: number;
+  green_balance: number;
+  blue_balance: number;
+  gamma_curve: number;
+}[] = [
+  {
+    id: "work",
+    label: "Work",
+    night_shift_enabled: true,
+    color_temp_kelvin: 5200,
+    brightness_percent: 90,
+    red_balance: 100,
+    green_balance: 100,
+    blue_balance: 96,
+    gamma_curve: 1.0,
+  },
+  {
+    id: "browsing",
+    label: "Browsing",
+    night_shift_enabled: true,
+    color_temp_kelvin: 4600,
+    brightness_percent: 80,
+    red_balance: 100,
+    green_balance: 98,
+    blue_balance: 92,
+    gamma_curve: 1.0,
+  },
+  {
+    id: "reading",
+    label: "Reading",
+    night_shift_enabled: true,
+    color_temp_kelvin: 3400,
+    brightness_percent: 65,
+    red_balance: 100,
+    green_balance: 90,
+    blue_balance: 78,
+    gamma_curve: 1.05,
+  },
+  {
+    id: "movie",
+    label: "Movie",
+    night_shift_enabled: true,
+    color_temp_kelvin: 5800,
+    brightness_percent: 85,
+    red_balance: 100,
+    green_balance: 100,
+    blue_balance: 100,
+    gamma_curve: 1.15,
+  },
+  {
+    id: "gaming",
+    label: "Gaming",
+    night_shift_enabled: false,
+    color_temp_kelvin: 6500,
+    brightness_percent: 100,
+    red_balance: 100,
+    green_balance: 100,
+    blue_balance: 100,
+    gamma_curve: 1.1,
+  },
+];
+
 /**
  * Display & Night Shift page for controlling Windows color temperature (`SetDeviceGammaRamp`),
  * software brightness dimming, quick warmth presets, and local-time scheduling.
@@ -34,8 +102,66 @@ export function DisplayPage({
       .catch(() => {});
   };
 
+  const activeProfileId =
+    DISPLAY_PROFILES.find(
+      (p) =>
+        p.night_shift_enabled === display.settings.night_shift_enabled &&
+        (!p.night_shift_enabled || p.color_temp_kelvin === display.settings.color_temp_kelvin) &&
+        p.brightness_percent === display.settings.brightness_percent &&
+        p.red_balance === display.settings.red_balance &&
+        p.green_balance === display.settings.green_balance &&
+        p.blue_balance === display.settings.blue_balance &&
+        Math.abs(p.gamma_curve - display.settings.gamma_curve) < 0.01,
+    )?.id ?? "custom";
+
+  const applyProfile = (p: (typeof DISPLAY_PROFILES)[number]) => {
+    const next = {
+      ...display.settings,
+      night_shift_enabled: p.night_shift_enabled,
+      color_temp_kelvin: p.color_temp_kelvin,
+      brightness_percent: p.brightness_percent,
+      red_balance: p.red_balance,
+      green_balance: p.green_balance,
+      blue_balance: p.blue_balance,
+      gamma_curve: p.gamma_curve,
+    };
+    setDisplay((prev) => ({
+      ...prev,
+      settings: next,
+      active_kelvin: next.night_shift_enabled ? next.color_temp_kelvin : 6500,
+    }));
+    invoke<DisplaySnapshot>("update_display_settings", { settings: next }).catch(() => {});
+  };
+
   return (
     <div className="stack">
+      <div className="card">
+        <div className="row" style={{ paddingTop: 0, borderBottom: "none", paddingBottom: 0, flexWrap: "wrap" }}>
+          <div>
+            <h3 className="card-title">Display Profiles</h3>
+            <p className="card-subtitle">One-click presets tuned for your activity.</p>
+          </div>
+          <div className="segmented" style={{ flexWrap: "wrap" }}>
+            {DISPLAY_PROFILES.map((p) => (
+              <button
+                key={p.id}
+                className={`btn ${activeProfileId === p.id ? "active" : ""}`}
+                onClick={() => applyProfile(p)}
+              >
+                {p.label}
+              </button>
+            ))}
+            <button
+              className={`btn ${activeProfileId === "custom" ? "active" : ""}`}
+              disabled
+              style={{ opacity: activeProfileId === "custom" ? 1 : 0.6, cursor: "default" }}
+            >
+              Custom
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div className="card stack">
         <div className="row" style={{ paddingTop: 0 }}>
           <div>
