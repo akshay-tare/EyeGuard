@@ -1,7 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { Eye, SkipForward, Clock } from "lucide-react";
+import {
+  Activity,
+  Armchair,
+  Clock,
+  Droplets,
+  Eye,
+  SkipForward,
+  Sparkles,
+  Wind,
+} from "lucide-react";
+import { HEALTH_TIPS, type HealthTip, type TipCategory } from "./data/healthTips";
 
 interface TimerSnapshot {
   phase: string;
@@ -12,6 +22,23 @@ interface TimerSnapshot {
     strict_mode?: boolean;
     break_sound?: boolean;
   };
+}
+
+function getCategoryIcon(category: TipCategory | "Personal") {
+  switch (category) {
+    case "Eye Care":
+      return Eye;
+    case "Posture":
+      return Armchair;
+    case "Hydration":
+      return Droplets;
+    case "Breathing":
+      return Wind;
+    case "Stretch":
+      return Activity;
+    case "Personal":
+      return Sparkles;
+  }
 }
 
 function playSoftChime() {
@@ -34,28 +61,9 @@ function playSoftChime() {
 }
 
 /**
- * Built-in guided eye-care exercises rotated on each break.
- * User-defined reminders from `localStorage` ("eyeguard-custom-messages") are appended to this pool.
+ * Full-screen break overlay spawned across all connected monitors during a break.
+ * Rotates through the predefined `HEALTH_TIPS` library and any custom user reminders.
  */
-const EXERCISES = [
-  {
-    title: "20-20-20 Distant Focus",
-    tip: "Look at something 20 feet away and relax your eye muscles until the timer ends.",
-  },
-  {
-    title: "Slow Blinking Reset",
-    tip: "Close your eyes gently for 2 seconds, then open and blink slowly 5 times to re-hydrate.",
-  },
-  {
-    title: "Palming Relaxation",
-    tip: "Rub your palms together until warm, then cup them lightly over your closed eyes.",
-  },
-  {
-    title: "Figure-8 Eye Track",
-    tip: "Trace a slow, wide figure-8 in the air with your eyes to release strain.",
-  },
-];
-
 export function BreakOverlay() {
   const [remaining, setRemaining] = useState(20);
   const [total, setTotal] = useState(20);
@@ -91,7 +99,7 @@ export function BreakOverlay() {
     };
   }, []);
 
-  const exercise = useMemo(() => {
+  const currentTip = useMemo(() => {
     let custom: string[] = [];
     try {
       const raw = localStorage.getItem("eyeguard-custom-messages");
@@ -99,31 +107,51 @@ export function BreakOverlay() {
     } catch {
       custom = [];
     }
-    const pool = [
-      ...EXERCISES,
-      ...custom.map((tip) => ({ title: "Personal Reminder", tip })),
+
+    const pool: (HealthTip | { category: "Personal"; title: string; tip: string; accent: string })[] = [
+      ...HEALTH_TIPS,
+      ...custom.map((tip) => ({
+        category: "Personal" as const,
+        title: "Personal Reminder",
+        tip,
+        accent: "#fbbf24",
+      })),
     ];
+
     return pool[completedCount % pool.length];
   }, [completedCount]);
 
+  const Icon = getCategoryIcon(currentTip.category);
   const progressDeg = Math.round(((total - remaining) / Math.max(1, total)) * 360);
 
   return (
     <div className="overlay-root">
       <div className="overlay-card">
         <div
+          className="badge"
+          style={{
+            marginBottom: 20,
+            color: currentTip.accent,
+            borderColor: `${currentTip.accent}55`,
+            background: `${currentTip.accent}1f`,
+          }}
+        >
+          <Icon size={13} />
+          {currentTip.category}
+        </div>
+        <div
           className="overlay-ring"
           style={{
-            background: `conic-gradient(#34d399 0deg ${progressDeg}deg, rgba(255,255,255,0.12) ${progressDeg}deg 360deg)`,
+            background: `conic-gradient(${currentTip.accent} 0deg ${progressDeg}deg, rgba(255,255,255,0.12) ${progressDeg}deg 360deg)`,
           }}
         >
           <div className="overlay-ring-inner">
-            <Eye size={28} color="#34d399" />
+            <Icon size={28} color={currentTip.accent} />
             <span>{remaining}s</span>
           </div>
         </div>
-        <h1>{exercise.title}</h1>
-        <p>{exercise.tip}</p>
+        <h1>{currentTip.title}</h1>
+        <p>{currentTip.tip}</p>
         <div className="overlay-actions">
           {!strictMode && (
             <button
