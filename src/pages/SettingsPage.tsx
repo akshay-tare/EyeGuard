@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { Coffee } from "lucide-react";
+import { Coffee, RotateCcw } from "lucide-react";
 import { Toggle } from "../components/Toggle";
 
 interface SettingsPageProps {
@@ -7,6 +7,7 @@ interface SettingsPageProps {
   onToggleTheme: () => void;
   autostart: boolean;
   setAutostart: React.Dispatch<React.SetStateAction<boolean>>;
+  onResetAll: () => void;
 }
 
 /**
@@ -18,6 +19,7 @@ export function SettingsPage({
   onToggleTheme,
   autostart,
   setAutostart,
+  onResetAll,
 }: SettingsPageProps) {
   return (
     <div className="card stack">
@@ -71,6 +73,27 @@ export function SettingsPage({
           </p>
         </div>
         <span className="badge">Active</span>
+      </div>
+
+      <div className="row">
+        <div>
+          <div className="card-title">Reset All Settings</div>
+          <p className="card-subtitle">
+            Restore default timer, display calibration, reminders, and appearance.
+          </p>
+        </div>
+        <button
+          className="btn"
+          style={{ borderColor: "rgba(248, 113, 113, 0.45)", color: "var(--danger)" }}
+          onClick={() => {
+            if (window.confirm("Reset all EyeGuard settings back to defaults?")) {
+              onResetAll();
+            }
+          }}
+        >
+          <RotateCcw size={14} />
+          Reset All
+        </button>
       </div>
 
       <div className="row">

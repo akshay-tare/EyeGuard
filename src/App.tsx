@@ -327,6 +327,17 @@ function App() {
                 onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
                 autostart={autostart}
                 setAutostart={setAutostart}
+                onResetAll={() => {
+                  invoke<DisplaySnapshot>("reset_display").then(setDisplay).catch(() => {});
+                  invoke<TimerSnapshot>("update_timer_settings", {
+                    settings: DEFAULT_TIMER.settings,
+                  })
+                    .then(setTimer)
+                    .catch(() => {});
+                  setDailyGoal(12);
+                  setCustomMessages([]);
+                  setTheme("dark");
+                }}
               />
             )}
           </div>
