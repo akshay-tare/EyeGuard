@@ -606,6 +606,19 @@ input[type="range"] {
   display: grid;
   place-items: center;
   margin-bottom: 28px;
+  animation: overlayPulse 4s ease-in-out infinite;
+}
+
+@keyframes overlayPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.25);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 0 42px 8px rgba(56, 189, 248, 0.18);
+  }
 }
 
 .overlay-ring-inner {

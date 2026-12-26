@@ -68,6 +68,7 @@ export function BreakOverlay() {
   const [remaining, setRemaining] = useState(20);
   const [total, setTotal] = useState(20);
   const [completedCount, setCompletedCount] = useState(0);
+  const [tipOffset, setTipOffset] = useState(0);
   const [strictMode, setStrictMode] = useState(false);
 
   useEffect(() => {
@@ -118,8 +119,8 @@ export function BreakOverlay() {
       })),
     ];
 
-    return pool[completedCount % pool.length];
-  }, [completedCount]);
+    return pool[(completedCount + tipOffset) % pool.length];
+  }, [completedCount, tipOffset]);
 
   const Icon = getCategoryIcon(currentTip.category);
   const progressDeg = Math.round(((total - remaining) / Math.max(1, total)) * 360);
@@ -153,6 +154,12 @@ export function BreakOverlay() {
         <h1>{currentTip.title}</h1>
         <p>{currentTip.tip}</p>
         <div className="overlay-actions">
+          <button
+            className="btn"
+            onClick={() => setTipOffset((n) => n + 1)}
+          >
+            Next Tip
+          </button>
           {!strictMode && (
             <button
               className="btn"
