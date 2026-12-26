@@ -364,3 +364,22 @@ pub fn reset_display(state: tauri::State<'_, DisplayState>) -> Result<DisplaySna
     DisplayState::save_config(&inner);
     Ok(DisplayState::snapshot_from(&inner))
 }
+
+#[cfg(target_os = "windows")]
+#[tauri::command]
+pub fn turn_off_monitors() -> Result<(), String> {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        SendMessageW, HWND_BROADCAST, SC_MONITORPOWER, WM_SYSCOMMAND,
+    };
+    unsafe {
+        // 2 = power off monitor; moving the mouse or pressing any key wakes it.
+        SendMessageW(HWND_BROADCAST, WM_SYSCOMMAND, SC_MONITORPOWER as usize, 2);
+    }
+    Ok(())
+}
+
+#[cfg(not(target_os = "windows"))]
+#[tauri::command]
+pub fn turn_off_monitors() -> Result<(), String> {
+    Ok(())
+}

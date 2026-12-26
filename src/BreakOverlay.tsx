@@ -7,6 +7,7 @@ import {
   Clock,
   Droplets,
   Eye,
+  MonitorOff,
   SkipForward,
   Sparkles,
   Wind,
@@ -189,6 +190,14 @@ export function BreakOverlay() {
           ))}
         </div>
         <div className="overlay-actions">
+          <button
+            className="btn"
+            onClick={() => invoke("turn_off_monitors").catch(() => {})}
+            title="Turn off monitors (move mouse or press any key to wake)"
+          >
+            <MonitorOff size={15} />
+            Screen Off
+          </button>
           <button
             className="btn"
             onClick={() => setTipOffset((n) => n + 1)}

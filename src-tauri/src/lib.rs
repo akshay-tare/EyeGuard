@@ -191,6 +191,7 @@ pub fn run() {
             display::get_display_state,
             display::update_display_settings,
             display::reset_display,
+            display::turn_off_monitors,
             stats::get_stats_snapshot,
             stats::export_stats_csv,
             stats::export_stats_json
