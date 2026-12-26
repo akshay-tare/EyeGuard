@@ -75,19 +75,23 @@ export function BreakOverlay() {
   useEffect(() => {
     invoke<TimerSnapshot>("get_timer_state")
       .then((s) => {
-        setRemaining(s.remaining_seconds);
-        setTotal(Math.max(1, s.total_seconds));
+        if (s.phase === "break") {
+          setRemaining(s.remaining_seconds);
+          setTotal(Math.max(1, s.total_seconds));
+        }
         setCompletedCount(s.breaks_completed_today ?? 0);
         setStrictMode(Boolean(s.settings?.strict_mode));
-        if (s.settings?.break_sound !== false) {
+        if (s.settings?.break_sound !== false && s.phase === "break") {
           playSoftChime();
         }
       })
       .catch(() => {});
 
     const unlisten = listen<TimerSnapshot>("timer-tick", (event) => {
-      setRemaining(event.payload.remaining_seconds);
-      setTotal(Math.max(1, event.payload.total_seconds));
+      if (event.payload.phase === "break") {
+        setRemaining(event.payload.remaining_seconds);
+        setTotal(Math.max(1, event.payload.total_seconds));
+      }
       if (typeof event.payload.breaks_completed_today === "number") {
         setCompletedCount(event.payload.breaks_completed_today);
       }
