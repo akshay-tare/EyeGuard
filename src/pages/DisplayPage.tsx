@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { CalendarClock, Moon, Sun } from "lucide-react";
+import { CalendarClock, Moon, RotateCcw, Sliders, Sun } from "lucide-react";
 import { Toggle } from "../components/Toggle";
 import type { DisplaySettings, DisplaySnapshot } from "../types";
 
@@ -105,6 +105,72 @@ export function DisplayPage({
             onChange={(e) =>
               updateDisplay("brightness_percent", Number(e.target.value))
             }
+            style={{ width: 220 }}
+          />
+        </div>
+      </div>
+
+      <div className="card stack">
+        <div className="row" style={{ paddingTop: 0 }}>
+          <div>
+            <h3 className="card-title" style={{ display: "flex", alignItems: "center", gap: 7 }}>
+              <Sliders size={16} color="var(--accent)" />
+              Display Calibration (RGB & Gamma)
+            </h3>
+            <p className="card-subtitle">
+              Fine-tune individual red, green, and blue channels plus the gamma curve.
+            </p>
+          </div>
+          <button className="btn" onClick={onResetDisplay}>
+            <RotateCcw size={14} />
+            Reset All Display
+          </button>
+        </div>
+        <div className="row">
+          <span>Red Balance ({display.settings.red_balance}%)</span>
+          <input
+            type="range"
+            min={50}
+            max={100}
+            step={1}
+            value={display.settings.red_balance}
+            onChange={(e) => updateDisplay("red_balance", Number(e.target.value))}
+            style={{ width: 220, accentColor: "#ef4444" }}
+          />
+        </div>
+        <div className="row">
+          <span>Green Balance ({display.settings.green_balance}%)</span>
+          <input
+            type="range"
+            min={50}
+            max={100}
+            step={1}
+            value={display.settings.green_balance}
+            onChange={(e) => updateDisplay("green_balance", Number(e.target.value))}
+            style={{ width: 220, accentColor: "#22c55e" }}
+          />
+        </div>
+        <div className="row">
+          <span>Blue Balance ({display.settings.blue_balance}%)</span>
+          <input
+            type="range"
+            min={50}
+            max={100}
+            step={1}
+            value={display.settings.blue_balance}
+            onChange={(e) => updateDisplay("blue_balance", Number(e.target.value))}
+            style={{ width: 220, accentColor: "#3b82f6" }}
+          />
+        </div>
+        <div className="row">
+          <span>Gamma Curve ({display.settings.gamma_curve.toFixed(2)})</span>
+          <input
+            type="range"
+            min={0.8}
+            max={1.4}
+            step={0.05}
+            value={display.settings.gamma_curve}
+            onChange={(e) => updateDisplay("gamma_curve", Number(e.target.value))}
             style={{ width: 220 }}
           />
         </div>

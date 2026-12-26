@@ -47,6 +47,10 @@ export interface DisplaySettings {
   schedule_enabled: boolean;
   schedule_start_hour: number;
   schedule_end_hour: number;
+  red_balance: number;
+  green_balance: number;
+  blue_balance: number;
+  gamma_curve: number;
 }
 
 export interface DisplaySnapshot {
@@ -110,6 +114,10 @@ export const DEFAULT_DISPLAY: DisplaySnapshot = {
     schedule_enabled: false,
     schedule_start_hour: 20,
     schedule_end_hour: 6,
+    red_balance: 100,
+    green_balance: 100,
+    blue_balance: 100,
+    gamma_curve: 1.0,
   },
   active_kelvin: 6500,
   gamma_supported: true,

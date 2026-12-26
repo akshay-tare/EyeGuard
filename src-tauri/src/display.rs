@@ -7,6 +7,14 @@ use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
+fn default_pct() -> u32 {
+    100
+}
+
+fn default_gamma() -> f32 {
+    1.0
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DisplaySettings {
     pub night_shift_enabled: bool,
@@ -15,6 +23,14 @@ pub struct DisplaySettings {
     pub schedule_enabled: bool,
     pub schedule_start_hour: u32,
     pub schedule_end_hour: u32,
+    #[serde(default = "default_pct")]
+    pub red_balance: u32,
+    #[serde(default = "default_pct")]
+    pub green_balance: u32,
+    #[serde(default = "default_pct")]
+    pub blue_balance: u32,
+    #[serde(default = "default_gamma")]
+    pub gamma_curve: f32,
 }
 
 impl Default for DisplaySettings {
@@ -26,6 +42,10 @@ impl Default for DisplaySettings {
             schedule_enabled: false,
             schedule_start_hour: 20,
             schedule_end_hour: 6,
+            red_balance: 100,
+            green_balance: 100,
+            blue_balance: 100,
+            gamma_curve: 1.0,
         }
     }
 }
@@ -119,19 +139,32 @@ fn backup_gamma_ramp() -> Option<[[u16; 256]; 3]> {
 }
 
 #[cfg(target_os = "windows")]
-fn set_gamma_ramp(kelvin: u32, brightness_percent: u32) -> bool {
+fn set_gamma_ramp(
+    kelvin: u32,
+    brightness_percent: u32,
+    red_balance: u32,
+    green_balance: u32,
+    blue_balance: u32,
+    gamma_curve: f32,
+) -> bool {
     use windows_sys::Win32::Graphics::Gdi::{GetDC, ReleaseDC};
     use windows_sys::Win32::UI::ColorSystem::SetDeviceGammaRamp;
 
     let (r_mul, g_mul, b_mul) = kelvin_to_rgb(kelvin);
     let dim = (brightness_percent.clamp(10, 100) as f64) / 100.0;
+    let r_bal = (red_balance.clamp(50, 100) as f64) / 100.0;
+    let g_bal = (green_balance.clamp(50, 100) as f64) / 100.0;
+    let b_bal = (blue_balance.clamp(50, 100) as f64) / 100.0;
+    let exp = 1.0 / (gamma_curve.clamp(0.8, 1.4) as f64);
 
     let mut ramp = [[0u16; 256]; 3];
     for i in 0..256 {
-        let base = (i as f64) * 257.0 * dim;
-        ramp[0][i] = (base * r_mul).round().clamp(0.0, 65535.0) as u16;
-        ramp[1][i] = (base * g_mul).round().clamp(0.0, 65535.0) as u16;
-        ramp[2][i] = (base * b_mul).round().clamp(0.0, 65535.0) as u16;
+        let norm = (i as f64) / 255.0;
+        let curved = norm.powf(exp);
+        let base = curved * 65535.0 * dim;
+        ramp[0][i] = (base * r_mul * r_bal).round().clamp(0.0, 65535.0) as u16;
+        ramp[1][i] = (base * g_mul * g_bal).round().clamp(0.0, 65535.0) as u16;
+        ramp[2][i] = (base * b_mul * b_bal).round().clamp(0.0, 65535.0) as u16;
     }
 
     unsafe {
@@ -146,7 +179,14 @@ fn set_gamma_ramp(kelvin: u32, brightness_percent: u32) -> bool {
 }
 
 #[cfg(not(target_os = "windows"))]
-fn set_gamma_ramp(_kelvin: u32, _brightness_percent: u32) -> bool {
+fn set_gamma_ramp(
+    _kelvin: u32,
+    _brightness_percent: u32,
+    _red_balance: u32,
+    _green_balance: u32,
+    _blue_balance: u32,
+    _gamma_curve: f32,
+) -> bool {
     false
 }
 
@@ -217,7 +257,14 @@ impl DisplayState {
         } else {
             6500
         };
-        let _ = set_gamma_ramp(active_kelvin, inner.settings.brightness_percent);
+        let _ = set_gamma_ramp(
+            active_kelvin,
+            inner.settings.brightness_percent,
+            inner.settings.red_balance,
+            inner.settings.green_balance,
+            inner.settings.blue_balance,
+            inner.settings.gamma_curve,
+        );
     }
 
     pub fn restore_original(&self) {
@@ -225,7 +272,7 @@ impl DisplayState {
             if let Some(ref ramp) = inner.original_ramp {
                 let _ = apply_raw_ramp(ramp);
             } else {
-                let _ = set_gamma_ramp(6500, 100);
+                let _ = set_gamma_ramp(6500, 100, 100, 100, 100, 1.0);
             }
         }
     }
@@ -278,6 +325,10 @@ pub fn update_display_settings(
         schedule_enabled: settings.schedule_enabled,
         schedule_start_hour: settings.schedule_start_hour.min(23),
         schedule_end_hour: settings.schedule_end_hour.min(23),
+        red_balance: settings.red_balance.clamp(50, 100),
+        green_balance: settings.green_balance.clamp(50, 100),
+        blue_balance: settings.blue_balance.clamp(50, 100),
+        gamma_curve: settings.gamma_curve.clamp(0.8, 1.4),
     };
     DisplayState::apply_current(&mut inner);
     DisplayState::save_config(&inner);
@@ -288,11 +339,17 @@ pub fn update_display_settings(
 pub fn reset_display(state: tauri::State<'_, DisplayState>) -> Result<DisplaySnapshot, String> {
     let mut inner = state.inner.lock().map_err(|_| "lock poisoned".to_string())?;
     inner.settings.night_shift_enabled = false;
+    inner.settings.color_temp_kelvin = 4200;
     inner.settings.brightness_percent = 100;
+    inner.settings.red_balance = 100;
+    inner.settings.green_balance = 100;
+    inner.settings.blue_balance = 100;
+    inner.settings.gamma_curve = 1.0;
     if let Some(ref ramp) = inner.original_ramp {
         let _ = apply_raw_ramp(ramp);
     } else {
-        let _ = set_gamma_ramp(6500, 100);
+        let _ = set_gamma_ramp(6500, 100, 100, 100, 100, 1.0);
     }
+    DisplayState::save_config(&inner);
     Ok(DisplayState::snapshot_from(&inner))
 }
