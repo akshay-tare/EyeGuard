@@ -341,6 +341,12 @@ pub fn spawn_timer_loop(
                 display.apply_schedule_for_hour(current_local_hour());
             }
 
+            // Re-apply gamma ramp periodically so Windows waking from monitor-off
+            // doesn't permanently reset Night Shift / brightness / RGB calibration.
+            if tick_count % 5 == 0 {
+                display.reapply_current();
+            }
+
             let mut completed_break = false;
             let mut active_screen_second = false;
 

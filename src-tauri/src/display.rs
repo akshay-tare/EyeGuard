@@ -282,6 +282,12 @@ impl DisplayState {
         );
     }
 
+    pub fn reapply_current(&self) {
+        if let Ok(mut inner) = self.inner.lock() {
+            DisplayState::apply_current(&mut inner);
+        }
+    }
+
     pub fn restore_original(&self) {
         if let Ok(inner) = self.inner.lock() {
             if let Some(ref ramp) = inner.original_ramp {
