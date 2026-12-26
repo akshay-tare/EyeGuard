@@ -159,9 +159,12 @@ fn set_gamma_ramp(
 
     let mut ramp = [[0u16; 256]; 3];
     for i in 0..256 {
-        let norm = (i as f64) / 255.0;
-        let curved = norm.powf(exp);
-        let base = curved * 65535.0 * dim;
+        let base = if (gamma_curve - 1.0).abs() < 0.001 {
+            (i as f64) * 257.0 * dim
+        } else {
+            let norm = (i as f64) / 255.0;
+            norm.powf(exp) * 65535.0 * dim
+        };
         ramp[0][i] = (base * r_mul * r_bal).round().clamp(0.0, 65535.0) as u16;
         ramp[1][i] = (base * g_mul * g_bal).round().clamp(0.0, 65535.0) as u16;
         ramp[2][i] = (base * b_mul * b_bal).round().clamp(0.0, 65535.0) as u16;
@@ -341,16 +344,12 @@ pub fn reset_display(state: tauri::State<'_, DisplayState>) -> Result<DisplaySna
     let mut inner = state.inner.lock().map_err(|_| "lock poisoned".to_string())?;
     inner.settings.night_shift_enabled = false;
     inner.settings.color_temp_kelvin = 4200;
-    inner.settings.brightness_percent = 100;
     inner.settings.red_balance = 100;
     inner.settings.green_balance = 100;
     inner.settings.blue_balance = 100;
     inner.settings.gamma_curve = 1.0;
-    if let Some(ref ramp) = inner.original_ramp {
-        let _ = apply_raw_ramp(ramp);
-    } else {
-        let _ = set_gamma_ramp(6500, 100, 100, 100, 100, 1.0);
-    }
+    // Keep the user's current brightness_percent intact.
+    let _ = set_gamma_ramp(6500, inner.settings.brightness_percent, 100, 100, 100, 1.0);
     DisplayState::save_config(&inner);
     Ok(DisplayState::snapshot_from(&inner))
 }
