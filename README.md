@@ -44,12 +44,16 @@
 
 ## 📥 Download & Install
 
-Grab the latest automated build from [**GitHub Releases**](https://github.com/akshay-tare/EyeGuard/releases):
+Grab the latest release from [**GitHub Releases**](https://github.com/akshay-tare/EyeGuard/releases):
 
-- **Windows** — `EyeGuard_x64-setup.exe` (NSIS) or `EyeGuard_x64_en-US.msi`
-- **macOS** — `.dmg`
-- **Linux** — `.AppImage` or `.deb`
+| OS | Recommended | Alternative | Notes |
+| :--- | :--- | :--- | :--- |
+| ![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white) | [**`EyeGuard_0.1.0_x64-setup.exe`**](https://github.com/akshay-tare/EyeGuard/releases/download/v0.1.0/EyeGuard_0.1.0_x64-setup.exe) | [`EyeGuard_0.1.0_x64_en-US.msi`](https://github.com/akshay-tare/EyeGuard/releases/download/v0.1.0/EyeGuard_0.1.0_x64_en-US.msi) | Windows 10 / 11 (x64) |
+| ![macOS](https://img.shields.io/badge/macOS-000000?style=flat-square&logo=apple&logoColor=white) | [**Download `.dmg`**](https://github.com/akshay-tare/EyeGuard/releases/tag/v0.1.0) | — | Drag to Applications |
+| ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) | [**Download `.AppImage`**](https://github.com/akshay-tare/EyeGuard/releases/tag/v0.1.0) | [`.deb`](https://github.com/akshay-tare/EyeGuard/releases/tag/v0.1.0) | `chmod +x` to run AppImage |
 
+> **Windows SmartScreen:** Since EyeGuard is free and open source (unsigned), click **More info → Run anyway** on first launch if prompted.
+>
 > 📖 Looking for detailed instructions? Check out the full [**User Guide →**](docs/USER_GUIDE.md)
 
 ---
